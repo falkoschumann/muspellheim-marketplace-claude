@@ -51,6 +51,7 @@ The folder `rules` contains shared rules for my projects:
 
 - Functional core, imperative shell architecture
 - Manage a backlog
+- Maintain a changelog
 - Create conventional commits
 - Model Domain with [ESDM](https://www.esdm.io)
 - Code style for TypeScript

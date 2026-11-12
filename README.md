@@ -41,9 +41,11 @@ claude plugin update muspellheim-shared@muspellheim
 This plugin provides shared hooks and skills for my projects:
 
 - Verify results when a task is finished by running `make check`
-- Model a domain with ESDM
+- Model a domain with [ESDM](https://www.esdm.io)
 - Implement the application slice by slice
 - Review the usability and user experience
+- Maintain a changelog
+- Release a version (`/muspellheim-shared:release-version`)
 
 ### Rules
 
@@ -51,9 +53,7 @@ The folder `rules` contains shared rules for my projects:
 
 - Functional core, imperative shell architecture
 - Manage a backlog
-- Maintain a changelog
 - Create conventional commits
-- Model Domain with [ESDM](https://www.esdm.io)
 - Code style for TypeScript
 - Test style
 - UI/UX Guidelines

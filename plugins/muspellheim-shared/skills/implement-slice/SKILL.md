@@ -24,6 +24,8 @@ A slice is the smallest unit that delivers value through all layers:
 
 1. Determine the slice from the task. Read the model `<name>.esdm.yaml` and its
    scenarios `<name>.feature.esdm.yaml`. Ask only when the slice is unclear.
+   When the slice is not modeled yet, or the model or its scenarios need
+   changes, use the skill `model-domain` first.
 2. Present a short summary of the planned solution and wait for my confirmation.
 3. Determine the programming language of the project and read the matching
    reference `references/<language>.md`. If there is none, use the idiomatic

@@ -1,8 +1,16 @@
-# Changelog
+---
+name: update-changelog
+description:
+  Add entries for changes noticeable to users to CHANGELOG.md under
+  [Unreleased], following Keep a Changelog. Use whenever a feature, fix or other
+  change with an effect for users is made, proposed for a commit or finished, or
+  when asked to update the changelog.
+---
 
 The changelog is the file `CHANGELOG.md` in the project root. It follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
-[Semantic Versioning](https://semver.org/).
+[Semantic Versioning](https://semver.org/). Create the file with this format if
+it does not exist.
 
 ## Format
 
@@ -37,15 +45,5 @@ All notable changes to this project will be documented in this file.
 - Start an entry for a breaking change with `⚠️ **BREAKING:**` and list it first
   in its category.
 - Do not change entries of released versions.
-
-## Release
-
-Release a version only when I ask for it:
-
-- Rename `## [Unreleased]` to `## [x.y.z] - YYYY-MM-DD` and add a new, empty
-  `## [Unreleased]` above it.
-- Propose the version from the entries: a breaking change, including any
-  `Removed` entry, bumps the major version; an `Added`, `Changed` or
-  `Deprecated` entry the minor version; `Fixed` and `Security` entries only the
-  patch version.
-- Update the comparison links at the end of the file if they exist.
+- Do not release a version. That is done only on request with the skill
+  `release-version`.

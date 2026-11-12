@@ -1,21 +1,11 @@
-# Backlog
-
-The backlog is the file `BACKLOG.md` in the project root. It contains a single
-GitHub Flavored Markdown task list.
-
-## Format
-
-- [ ] Open task
-- [x] Completed task
-
-## Changes
-
-- List order is priority: higher up means more important.
-- Mark completed entries as `[x]` and leave them in place.
-- Propose new, reworded, reordered or deleted entries when they are necessary or
-  useful, with a short reason. Apply them only after my confirmation.
-
-## Working on a Task
+---
+name: plan-task
+description:
+  Present a short summary of the planned solution and wait for confirmation
+  before working on a task. Use when asked for a solution proposal or plan for a
+  task, and before working on a backlog item or any task that changes the domain
+  model, code or user interface.
+---
 
 Before working on a task, present a short summary of the planned solution and
 wait for my confirmation:

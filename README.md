@@ -41,6 +41,8 @@ claude plugin update muspellheim-shared@muspellheim
 This plugin provides shared hooks and skills for my projects:
 
 - Verify results when a task is finished by running `make check`
+- Manage a backlog
+- Plan a task before working on it
 - Model a domain with [ESDM](https://www.esdm.io)
 - Implement the application slice by slice
 - Follow the functional core, imperative shell architecture
@@ -54,5 +56,4 @@ This plugin provides shared hooks and skills for my projects:
 
 The folder `rules` contains shared rules for my projects:
 
-- Manage a backlog
 - Create conventional commits

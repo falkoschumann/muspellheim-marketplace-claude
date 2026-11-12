@@ -1,6 +1,13 @@
-# Architecture
+---
+name: architecture-guidelines
+description:
+  Layers and module structure of the functional core, imperative shell
+  architecture with Domain-Driven Design. Use when adding, moving or
+  restructuring code, modules or layers, or when deciding where code belongs.
+user-invocable: false
+---
 
-- Use Domain Driven Design.
+- Use Domain-Driven Design.
 - Implement the functional core, imperative shell pattern with the following
   layers:
   - The composition root creates and orchestrates the other layers

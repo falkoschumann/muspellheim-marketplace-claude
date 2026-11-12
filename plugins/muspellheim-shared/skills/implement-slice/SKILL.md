@@ -30,8 +30,9 @@ A slice is the smallest unit that delivers value through all layers:
 3. Determine the programming language of the project and read the matching
    reference `references/<language>.md`. If there is none, use the idiomatic
    equivalents of the concepts in the references.
-4. Implement the layers from the inside out. Skip a layer the slice does not
-   need, like the user interface of an automation slice.
+4. Implement the layers from the inside out. Use the skill
+   `architecture-guidelines` for the layers and modules. Skip a layer the slice
+   does not need, like the user interface of an automation slice.
    1. `domain`: read `references/domain.md`.
    2. `application`: a handler that executes the slice with the domain functions
       and the infrastructure.

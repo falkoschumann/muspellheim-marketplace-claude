@@ -28,12 +28,6 @@ claude plugin marketplace update muspellheim
 claude plugin update muspellheim-shared@muspellheim
 ```
 
-> [!IMPORTANT]
->
-> Currently, the rules cannot be packaged into a plugin. Therefore, you have to
-> manually copy the `rules` folder into your `.claude` folder or add them to
-> your `AGENTS.md`.
-
 ## Usage
 
 ### Muspellheim Shared
@@ -51,9 +45,4 @@ This plugin provides shared hooks and skills for my projects:
 - Follow test guidelines when writing tests
 - Maintain a changelog
 - Release a version (`/muspellheim-shared:release-version`)
-
-### Rules
-
-The folder `rules` contains shared rules for my projects:
-
 - Create conventional commits

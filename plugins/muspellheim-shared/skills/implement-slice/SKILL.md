@@ -45,7 +45,7 @@ A slice is the smallest unit that delivers value through all layers:
 
 Work test-first in each layer:
 
-1. Write the tests of the slice.
+1. Write the tests of the slice. Use the skill `test-guidelines`.
 2. Add stubs, so the tests compile and fail for the right reason (red).
 3. Write the code until the tests pass (green).
 4. Refactor while the tests stay green.

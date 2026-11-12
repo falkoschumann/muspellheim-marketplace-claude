@@ -54,6 +54,5 @@ The folder `rules` contains shared rules for my projects:
 - Functional core, imperative shell architecture
 - Manage a backlog
 - Create conventional commits
-- Code style for TypeScript
 - Test style
 - UI/UX Guidelines

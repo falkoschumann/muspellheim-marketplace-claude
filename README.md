@@ -32,17 +32,32 @@ claude plugin update muspellheim-shared@muspellheim
 
 ### Muspellheim Shared
 
-This plugin provides shared hooks and skills for my projects:
+This plugin provides shared hooks and skills for my projects.
 
-- Verify results when a task is finished by running `make check`
-- Manage a backlog
-- Plan a task before working on it
-- Model a domain with [ESDM](https://www.esdm.io)
-- Implement the application slice by slice
-- Follow the functional core, imperative shell architecture
-- Review the usability and user experience
-- Follow UI/UX guidelines when building user interfaces
-- Follow test guidelines when writing tests
-- Maintain a changelog
-- Release a version (`/muspellheim-shared:release-version`)
-- Create conventional commits
+Hooks:
+
+- Verify results by running `make check` when a task is finished
+
+Skills, used by Claude when they fit or invoked with
+`/muspellheim-shared:<name>`:
+
+- `manage-backlog`: Manage the prioritized task list in `BACKLOG.md`
+- `plan-task`: Present a solution proposal and wait for confirmation before
+  working on a task
+- `model-domain`: Model the domain with [ESDM](https://www.esdm.io)
+- `implement-slice`: Implement the application slice by slice, test-first
+- `review-ux`: Review usability against ISO 9241-110
+- `update-changelog`: Add entries for changes noticeable to users to
+  `CHANGELOG.md`
+- `commit-changes`: Propose a Conventional Commits message and commit only after
+  approval
+
+Skills invoked only by you:
+
+- `release-version`: Release a version in `CHANGELOG.md`
+
+Guidelines, used by Claude in the background:
+
+- `architecture-guidelines`: Functional core, imperative shell architecture
+- `test-guidelines`: Conventions for automated tests
+- `ui-guidelines`: Minimum usability requirements for user interfaces

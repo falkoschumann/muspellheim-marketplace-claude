@@ -38,7 +38,9 @@ A slice is the smallest unit that delivers value through all layers:
    3. `infrastructure`: the adapters the handler needs, like an event store.
       Follow the existing code. Ask on the first slice when there is none.
    4. `ui`: the user interface of the slice. It does not follow from the domain
-      model. Take it from the acceptance criteria of the task, or ask.
+      model. Take it from the acceptance criteria of the task, or ask. Use the
+      skill `ui-guidelines` and turn each `Rejection` into an error message for
+      the user.
 5. Run the full verification of the project.
 
 Work test-first in each layer:

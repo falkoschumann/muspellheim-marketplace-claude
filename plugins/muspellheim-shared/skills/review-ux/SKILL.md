@@ -23,7 +23,8 @@ Only report findings. Do not change code unless the user asks for it.
 2. **Inspect the UI:** Read the affected components. When possible, also look at
    the running application, because layout, contrast, and focus are hard to
    judge from code alone.
-3. **Check each principle:**
+3. **Check each principle** and also the minimum requirements of the skill
+   `ui-guidelines`:
    - Suitability for the task: Does the UI support the task without unnecessary
      steps?
    - Self-descriptiveness: Is it clear at all times where the user is and what

@@ -1,6 +1,12 @@
-# UI/UX Guidelines (based on ISO 9241-110 / CPUX-F)
+---
+name: ui-guidelines
+description:
+  Minimum usability requirements for user interfaces based on ISO 9241-110
+  (CPUX-F). Use when building or changing a user interface.
+user-invocable: false
+---
 
-For every change to user interfaces:
+Every user interface meets these minimum requirements:
 
 - Error messages say what went wrong and how the user can fix it. No technical
   codes alone.

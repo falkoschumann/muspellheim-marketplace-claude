@@ -44,6 +44,7 @@ This plugin provides shared hooks and skills for my projects:
 - Model a domain with [ESDM](https://www.esdm.io)
 - Implement the application slice by slice
 - Review the usability and user experience
+- Follow UI/UX guidelines when building user interfaces
 - Maintain a changelog
 - Release a version (`/muspellheim-shared:release-version`)
 
@@ -55,4 +56,3 @@ The folder `rules` contains shared rules for my projects:
 - Manage a backlog
 - Create conventional commits
 - Test style
-- UI/UX Guidelines

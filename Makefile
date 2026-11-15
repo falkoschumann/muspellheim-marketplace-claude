@@ -8,6 +8,7 @@ all: check
 
 check:
 	claude plugin validate .claude-plugin/marketplace.json
+	for plugin in plugins/*/; do claude plugin validate "$$plugin" || exit 1; done
 	prettier --check .
 
 fix:

@@ -3,7 +3,7 @@
 ## Persistence
 
 The canvas decides what is stored. Look for a core decision about it; when there
-is none, ask me and recommend one:
+is none, stop and recommend one for the canvas:
 
 - **Store events** when history matters, when several read models are built from
   the same events, or when the canvas speaks of event sourcing. Loading means

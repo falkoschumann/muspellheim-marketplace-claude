@@ -107,12 +107,10 @@ judgment that tools cannot provide. It does not replace a missing check.
    describes and check behavior that the tests leave out: empty and full states,
    long or unusual input, reload, direct URLs, the rules of external
    specifications that the domain model does not repeat. Use Playwright or a
-   browser tool if one is available. Write throwaway scripts into the
-   scratchpad, not into the repository; because the scratchpad has no
-   `node_modules`, load project packages relative to the project, for example
-   `createRequire(process.cwd() + "/package.json")("playwright")`, and run the
-   script from the project root. Skip this step for apps without a runnable
-   interface and say so in the report.
+   browser tool if one is available. Scripts in the scratchpad need the
+   project's packages; see the language reference, like
+   [TypeScript](references/typescript.md). Skip this step for apps without a
+   runnable interface and say so in the report.
 5. **Check UI/UX, if the canvas asks for it.** See [UI/UX Phase](#uiux-phase).
 6. **Write the report.** Use the [report structure](#report-structure). Present
    it in the chat, then offer to save it as `docs/reviews/<YYYY-MM-DD>.md`
@@ -121,7 +119,8 @@ judgment that tools cannot provide. It does not replace a missing check.
 7. **Offer next steps, but do not act on them.** Group the findings by what
    would resolve them: code changes (for the `implement-slice` skill), domain
    model changes (`domain-model` skill) and canvas changes
-   (`architecture-canvas` skill). Ask which ones I want to tackle.
+   (`architecture-canvas` skill). Ask which ones I want to tackle, and offer to
+   record the others as backlog items with the skill `backlog`.
 
 ## UI/UX Phase
 

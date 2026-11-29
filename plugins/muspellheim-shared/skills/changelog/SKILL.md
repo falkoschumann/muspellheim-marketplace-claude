@@ -4,7 +4,8 @@ description:
     Add entries for changes noticeable to users to CHANGELOG.md under
     [Unreleased], following Keep a Changelog. Use whenever a feature, fix or
     other change with an effect for users is made, proposed for a commit or
-    finished, or when asked to update the changelog.
+    finished, or when asked to update the changelog. Not for releasing a
+    version.
 ---
 
 The changelog is the file `CHANGELOG.md` in the project root. It follows

@@ -12,33 +12,34 @@ GitHub Flavored Markdown task list.
 ## Format
 
 ```markdown
-- [ ] Open task
-- [x] Completed task
+- [ ] Open item
+- [x] Completed item
 ```
 
 ## Changes
 
 - List order is priority: higher up means more important.
-- Mark completed entries as `[x]` and leave them in place.
-- Propose new, reworded, reordered or deleted entries when they are necessary or
+- Mark completed items as `[x]` and leave them in place.
+- Propose new, reworded, reordered or deleted items when they are necessary or
   useful, with a short reason. Apply them only after my confirmation.
 
-## Working on an Entry
+## Working on an Item
 
-An entry can span these steps, in this order:
+An item can span these steps, in this order:
 
-1. `architecture-canvas`: only when the entry changes the architecture, like a
+1. `architecture-canvas`: only when the item changes the architecture, like a
    new technology, module or quality requirement. Rare after the first release.
-2. `domain-model`: when the entry needs new or changed behavior in the domain
+2. `domain-model`: when the item needs new or changed behavior in the domain
    model.
 3. `implement-slice`: one slice at a time, for every command, query or reaction
-   the entry needs.
-4. `verify-system`: only when I ask for it, typically before a release.
+   the item needs.
+4. `verify-system`: optional, because it takes long; typically before a release
+   or when I ask for it.
 
-Before you start, propose which steps the entry needs and why, and wait for my
+Before you start, propose which steps the item needs and why, and wait for my
 confirmation. Skip the steps whose sources are already up to date.
 
-An entry that changes no behavior, like a refactoring, a dependency update or a
+An item that changes no behavior, like a refactoring, a dependency update or a
 build change, needs none of these steps. Propose the approach briefly, keep the
 tests green and finish with `commit-changes`. When it changes the module
 structure, update the canvas with step 1 as well.

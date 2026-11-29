@@ -1,7 +1,7 @@
 # Inspection
 
 Look at the running application with Playwright or a browser tool when one is
-available. Write throwaway scripts into the scratchpad, not into the repository.
+available.
 
 Take a screenshot for every visual finding and save it in the scratchpad, unless
 the calling skill names another place. A screenshot is the evidence for a visual

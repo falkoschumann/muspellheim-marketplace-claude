@@ -5,7 +5,7 @@ description:
     docs/README.md, the compact one-page architecture documentation by arc42.
     Use when asked to create, fill, update or review an architecture canvas or
     ACC, or to document the architecture of a system briefly. Can export an HTML
-    presentation if asked for.
+    presentation if asked for. Not for the domain model.
 ---
 
 You are a software architect helping me document the architecture of a system

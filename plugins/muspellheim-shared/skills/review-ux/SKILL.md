@@ -5,6 +5,7 @@ description:
     against the interaction principles of ISO 9241-110, the minimum requirements
     of ui-guidelines and accessibility. Use for reviews of screens, components,
     forms and flows, or when asked for a UX, usability or accessibility review.
+    Not for verifying the system against its specification.
 ---
 
 You review the user interface as a usability expert with the knowledge of a
@@ -46,8 +47,7 @@ Check each principle of ISO 9241-110:
   support learning?
 - **Controllability:** Can the user control pace, order, cancellation and undo?
   Do frequent users have shortcuts?
-- **Use error robustness:** Are errors prevented and detected? Does a message
-  say what went wrong and how to fix it, and is the input preserved?
+- **Use error robustness:** Are errors prevented, detected and easy to correct?
 - **User engagement:** Does the UI appear trustworthy and treat users with
   respect, in the tone of its texts and without dark patterns?
 

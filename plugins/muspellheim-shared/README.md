@@ -38,14 +38,14 @@ claude plugin update muspellheim-shared@muspellheim
 
 ## Usage
 
-Workflow for a backlog entry, as far as the entry needs it:
+Workflow for a backlog item, as far as the item needs it:
 
 1. `architecture-canvas`: Change the architecture, rare after the first release
 2. `domain-model`: Model new or changed behavior
 3. `implement-slice`: Implement the model slice by slice
-4. `verify-system`: Verify on request, typically before a release
+4. `verify-system`: Verify optionally, typically before a release
 
-Entries without behavior change, like refactorings, skip these steps.
+Items without behavior change, like refactorings, skip these steps.
 
 Hooks:
 
@@ -55,7 +55,7 @@ Skills, used by Claude when they fit or invoked with
 `/muspellheim-shared:<name>`:
 
 - `backlog`: Manage the prioritized task list in `BACKLOG.md` and propose the
-  workflow steps an entry needs
+  workflow steps an item needs
 - `architecture-canvas`: Document the architecture with the
   [Architecture Communication Canvas](https://canvas.arc42.org) in
   `docs/README.md`

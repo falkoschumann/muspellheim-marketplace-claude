@@ -1,5 +1,5 @@
 ---
-name: conventional-commits
+name: commit-changes
 description:
     Commit finished changes with a Conventional Commits message, on main only
     after my explicit approval, on other branches like worktrees on your own.

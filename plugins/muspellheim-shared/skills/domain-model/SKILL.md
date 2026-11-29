@@ -1,5 +1,5 @@
 ---
-name: domain-driven-design
+name: domain-model
 description:
     Design the domain with Domain-Driven Design as an ESDM model in
     docs/domain/, from Event Storming to bounded contexts, aggregates, events,
@@ -45,7 +45,7 @@ not exist.
    Show me `esdm view` for the changed part.
 5. **Keep the canvas in sync.** When the core functions or the vocabulary of
    `docs/README.md` change, propose the update with the skill
-   `architecture-communication-canvas`.
+   `architecture-canvas`.
 
 ## Interview
 

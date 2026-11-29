@@ -15,8 +15,7 @@ other projects – it is not instructions for working on this repo.
   `plugins/muspellheim-shared/.claude-plugin/plugin.json` on your own. It is
   bumped only for a planned release and follows Semantic Versioning.
 - Keep the "Usage" list in `README.md` in sync with skills and hooks.
-- Commits follow
-  `plugins/muspellheim-shared/skills/conventional-commits/SKILL.md`.
+- Commits follow `plugins/muspellheim-shared/skills/commit-changes/SKILL.md`.
 
 ## Skills
 

@@ -22,8 +22,7 @@ and report why.
 - The **task** may add acceptance criteria for the user interface.
 
 Never change the model, the schemas or the canvas. They are changed with the
-skills `domain-driven-design` and `architecture-communication-canvas`, which
-need me.
+skills `domain-model` and `architecture-canvas`, which need me.
 
 ## Stop or Decide
 
@@ -82,8 +81,8 @@ scenario pending. It extends `make check` with type check and tests.
    keyboard operation into the slice that adds the control, as an automated
    check where possible.
 5. Run `make check` and fix every finding.
-6. Finish with the skill `conventional-commits`: on `main` it waits for my
-   approval, on any other branch it commits.
+6. Finish with the skill `commit-changes`: on `main` it waits for my approval,
+   on any other branch it commits.
 7. Write the [report](#report).
 
 ## Test-First
@@ -132,4 +131,4 @@ End with this report, also when you stopped:
   source (file and element), a concrete proposal for the change, and the skill
   that makes it. Leave unfinished work uncommitted.
 - **Canvas:** parts that are now outdated, like "planned" for something that
-  exists now, as a proposal for the skill `architecture-communication-canvas`.
+  exists now, as a proposal for the skill `architecture-canvas`.

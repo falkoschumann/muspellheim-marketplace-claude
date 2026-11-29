@@ -40,11 +40,10 @@ claude plugin update muspellheim-shared@muspellheim
 
 Workflow for a backlog entry, as far as the entry needs it:
 
-1. `architecture-communication-canvas`: Change the architecture, rare after the
-   first release
-2. `domain-driven-design`: Model new or changed behavior
+1. `architecture-canvas`: Change the architecture, rare after the first release
+2. `domain-model`: Model new or changed behavior
 3. `implement-slice`: Implement the model slice by slice
-4. `verify-application`: Verify on request, typically before a release
+4. `verify-system`: Verify on request, typically before a release
 
 Entries without behavior change, like refactorings, skip these steps.
 
@@ -55,20 +54,20 @@ Hooks:
 Skills, used by Claude when they fit or invoked with
 `/muspellheim-shared:<name>`:
 
-- `manage-backlog`: Manage the prioritized task list in `BACKLOG.md` and propose
-  the workflow steps an entry needs
-- `architecture-communication-canvas`: Document the architecture with the
+- `backlog`: Manage the prioritized task list in `BACKLOG.md` and propose the
+  workflow steps an entry needs
+- `architecture-canvas`: Document the architecture with the
   [Architecture Communication Canvas](https://canvas.arc42.org) in
   `docs/README.md`
-- `domain-driven-design`: Model the domain with [ESDM](https://www.esdm.io) in
+- `domain-model`: Model the domain with [ESDM](https://www.esdm.io) in
   `docs/domain/`
 - `implement-slice`: Implement the application slice by slice, test-first
-- `verify-application`: Verify the implementation against the canvas and the
-  domain model and report findings with evidence
+- `verify-system`: Verify the implementation against the canvas and the domain
+  model and report findings with evidence
 - `review-ux`: Review usability as a CPUX-F expert against ISO 9241-110
 - `changelog`: Add entries for changes noticeable to users to `CHANGELOG.md`
-- `conventional-commits`: Commit with a Conventional Commits message, on `main`
-  only after approval
+- `commit-changes`: Commit with a Conventional Commits message, on `main` only
+  after approval
 
 Skills invoked only by you:
 

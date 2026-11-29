@@ -1,5 +1,5 @@
 ---
-name: verify-application
+name: verify-system
 description:
     Verify the implementation against the Architecture Communication Canvas in
     docs/README.md and the ESDM domain model in docs/domain/, and report
@@ -120,8 +120,8 @@ judgment that tools cannot provide. It does not replace a missing check.
    confirmation.
 7. **Offer next steps, but do not act on them.** Group the findings by what
    would resolve them: code changes (for the `implement-slice` skill), domain
-   model changes (`domain-driven-design` skill) and canvas changes
-   (`architecture-communication-canvas` skill). Ask which ones I want to tackle.
+   model changes (`domain-model` skill) and canvas changes
+   (`architecture-canvas` skill). Ask which ones I want to tackle.
 
 ## UI/UX Phase
 

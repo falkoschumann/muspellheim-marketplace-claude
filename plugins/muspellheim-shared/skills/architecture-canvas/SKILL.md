@@ -1,5 +1,5 @@
 ---
-name: architecture-communication-canvas
+name: architecture-canvas
 description:
     Create or update an Architecture Communication Canvas (ACC) in
     docs/README.md, the compact one-page architecture documentation by arc42.

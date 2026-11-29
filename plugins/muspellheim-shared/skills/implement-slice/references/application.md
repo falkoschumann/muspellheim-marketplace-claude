@@ -34,5 +34,4 @@ runs `react` and sends the commands through the command handlers.
 ## Infrastructure
 
 Adapters implement the ports of the application layer, like a repository or an
-event store. Test each adapter against its port; use test doubles only here, at
-the edge of the shell.
+event store. Test each adapter against its port.

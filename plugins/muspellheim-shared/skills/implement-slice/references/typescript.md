@@ -10,8 +10,7 @@
 
 ## Conventions
 
-- Place the tests and the code in `src/`, unless the project conventions say
-  otherwise.
+- Place the code in `src/`, unless the project conventions say otherwise.
 - Define data with `type` wrapped in `Readonly<>` and behavior with `interface`.
   Contracts of the shell like services, gateways and repositories are an
   `interface`.

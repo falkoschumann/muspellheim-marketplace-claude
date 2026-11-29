@@ -42,7 +42,7 @@ untrustworthy. So every finding names:
 
 - **Source:** the rule it is checked against, as a precise reference (canvas
   section and bullet, ESDM file and element id, external spec section, WCAG
-  success criterion, heuristic).
+  success criterion, principle of ISO 9241-110).
 - **Evidence:** something I can check myself: `file:line`, a test name with its
   output, a command with its output, an entry of a check's report (for example
   an axe rule id with its selector), or a screenshot path. Describe what you did
@@ -53,6 +53,10 @@ untrustworthy. So every finding names:
     - **Medium:** a rule is violated in a corner case, or a rule is implemented
       but not verified by any test.
     - **Low:** inconsistencies in naming, documentation or code structure.
+
+    Findings of the [UI/UX phase](#uiux-phase) keep the severity the skill
+    `review-ux` gives them.
+
 - **Type:** _Deviation_ (violates a documented requirement), _Spec gap_ (the
   specification is silent, ambiguous or contradicts itself) or _Recommendation_
   (based on general heuristics only, not on a documented requirement).
@@ -137,9 +141,11 @@ gets no UI/UX verdict, because there is nothing to verify it against.
 - If there is no such requirement, skip the phase and say in the report: "UI/UX
   not checked: the canvas lists no usability requirement." If the app has a user
   interface, add a _Spec gap_ finding that suggests one.
-- If there is one, follow the [UI/UX checklist](references/ui-ux-checklist.md).
-  Check every usability requirement of the canvas as stated, including the way
-  it says it is verified. Findings outside these requirements are
+- If there is one, check every usability requirement of the canvas first and
+  literally, including the way it says it is verified. They are the only source
+  of _Deviations_ in this phase. Then review the UI with the skill `review-ux`
+  and save its screenshots in `docs/reviews/<YYYY-MM-DD>/` once I confirmed
+  saving the report. Its findings beyond the canvas requirements are
   _Recommendations_, never _Deviations_.
 
 ## Report Structure
@@ -198,6 +204,3 @@ clean result.
 - [Quality tools](references/quality-tools.md): which tools verify which kind of
   quality requirement, how to evaluate their results and how to recommend them.
   Read it before evaluating the quality requirements.
-- [UI/UX checklist](references/ui-ux-checklist.md): evaluating accessibility
-  checks, keyboard walkthrough, states and heuristics. Read it before the UI/UX
-  phase.

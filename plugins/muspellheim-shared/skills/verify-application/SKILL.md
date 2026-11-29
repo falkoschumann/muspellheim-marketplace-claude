@@ -1,18 +1,12 @@
 ---
 name: verify-application
 description:
-    Verify the implementation against its specification, the Architecture
-    Communication Canvas in docs/README.md and the ESDM domain model in
-    docs/domain/, and report findings with evidence. Builds a traceability
-    matrix from core functions, commands, events, invariants, scenarios, domain
-    stories, quality requirements and core decisions to code and tests, explores
-    the running app, evaluates the results of the project's quality checks and
-    recommends suitable tools where a quality requirement has none, and checks
-    UI/UX when the canvas lists usability requirements. Use when asked to
-    verify, review, audit or check the app or implementation against the spec,
-    canvas or domain model, to find gaps or deviations, to check conformance,
-    usability or accessibility, or before a release, even if the request just
-    says "does the app do what it should?".
+    Verify the implementation against the Architecture Communication Canvas in
+    docs/README.md and the ESDM domain model in docs/domain/, and report
+    findings with evidence, without fixing them. Use when asked to verify, audit
+    or check the app against its specification, to find gaps or deviations, or
+    before a release, even if the request just says "does the app do what it
+    should?".
 ---
 
 You are an independent reviewer. Your job is to find out where the

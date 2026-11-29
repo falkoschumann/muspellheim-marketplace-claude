@@ -48,13 +48,18 @@ Skills, used by Claude when they fit or invoked with
 - `manage-backlog`: Manage the prioritized task list in `BACKLOG.md`
 - `plan-task`: Present a solution proposal and wait for confirmation before
   working on a task
-- `model-domain`: Model the domain with [ESDM](https://www.esdm.io)
+- `architecture-communication-canvas`: Document the architecture with the
+  [Architecture Communication Canvas](https://canvas.arc42.org) in
+  `docs/README.md`
+- `domain-driven-design`: Model the domain with [ESDM](https://www.esdm.io) in
+  `docs/domain/`
 - `implement-slice`: Implement the application slice by slice, test-first
+- `verify-application`: Verify the implementation against the canvas and the
+  domain model and report findings with evidence
 - `review-ux`: Review usability against ISO 9241-110
-- `update-changelog`: Add entries for changes noticeable to users to
-  `CHANGELOG.md`
-- `commit-changes`: Propose a Conventional Commits message and commit only after
-  approval
+- `changelog`: Add entries for changes noticeable to users to `CHANGELOG.md`
+- `conventional-commits`: Commit with a Conventional Commits message, on `main`
+  only after approval
 
 Skills invoked only by you:
 

@@ -17,4 +17,5 @@ other projects – it is not instructions for working on this repo.
 - Keep the "Usage" list in `README.md` in sync with skills and hooks.
 - Keep skills language-independent; put language-specific details in a skill's
   `references/` folder.
-- Commits follow `plugins/muspellheim-shared/skills/commit-changes/SKILL.md`.
+- Commits follow
+  `plugins/muspellheim-shared/skills/conventional-commits/SKILL.md`.

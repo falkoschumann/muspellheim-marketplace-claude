@@ -56,7 +56,8 @@ if [[ $status -ne 0 ]]; then
   {
     echo "Hook make-check.sh: 'make check' failed in $PWD (exit $status). Last output:"
     echo "$output" | tail -n 60
-    echo "Please fix the errors and run 'make check' again."
+    echo "Run 'make fix' first, then run 'make check' again."
+    echo "Only fix the remaining issues yourself if 'make check' still fails."
   } >&2
   exit 2
 fi

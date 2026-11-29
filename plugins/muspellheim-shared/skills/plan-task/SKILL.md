@@ -1,10 +1,10 @@
 ---
 name: plan-task
 description:
-  Present a short summary of the planned solution and wait for confirmation
-  before working on a task. Use when asked for a solution proposal or plan for a
-  task, and before working on a backlog item or any task that changes the domain
-  model, code or user interface.
+    Present a short summary of the planned solution and wait for confirmation
+    before working on a task. Use when asked for a solution proposal or plan for
+    a task, and before working on a backlog item or any task that changes the
+    domain model, code or user interface.
 ---
 
 Before working on a task, present a short summary of the planned solution and

@@ -1,10 +1,10 @@
 ---
-name: update-changelog
+name: changelog
 description:
-  Add entries for changes noticeable to users to CHANGELOG.md under
-  [Unreleased], following Keep a Changelog. Use whenever a feature, fix or other
-  change with an effect for users is made, proposed for a commit or finished, or
-  when asked to update the changelog.
+    Add entries for changes noticeable to users to CHANGELOG.md under
+    [Unreleased], following Keep a Changelog. Use whenever a feature, fix or
+    other change with an effect for users is made, proposed for a commit or
+    finished, or when asked to update the changelog.
 ---
 
 The changelog is the file `CHANGELOG.md` in the project root. It follows

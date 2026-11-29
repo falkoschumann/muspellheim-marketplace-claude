@@ -1,14 +1,26 @@
 # Domain
 
+- [Types](#types)
+- [Rejection](#rejection)
+- [Value Object and Entity](#value-object-and-entity)
+- [Aggregate and DCB](#aggregate-and-dcb)
+- [Read Model and Query](#read-model-and-query)
+- [Process Manager](#process-manager)
+- [Tests](#tests)
+
 The domain code is pure functional without I/O. All data is immutable. Pass the
-current time, random values and generated identities in as data.
+current time, random values and generated identities in as data, which is why a
+command like `add-todo` carries the `todoId` in its data.
+
+Use one module per bounded context and inside it one module per consistency unit
+and read model, mirroring `docs/domain/<bounded-context>/`.
 
 ## Types
 
-Commands and events have a `type` and a `data` property. Queries have a `type`
-and a `parameters` property. The `type` is the name and `data`/`parameters` is
-the payload, from their ESDM definition. The `type` discriminates the variants
-of a message union.
+Commands and events have a `type` and a `data` property, queries a `type` and a
+`parameters` property. The `type` is the ESDM name unchanged (`"todo-added"`),
+so the Given-When-Then runner maps the YAML to code without a lookup table. The
+`type` discriminates the variants of a message union.
 
 Map each ESDM schema to an immutable type:
 
@@ -20,45 +32,48 @@ Map each ESDM schema to an immutable type:
 - `$ref` → the referenced type
 
 ```plaintext
-type DoSomethingCommand = { type: "do-something", data: DoSomethingCommandData }
-type SomethingHappenedEvent = { type: "something-happened", data: SomethingHappenedEventData }
-type GetSomethingQuery = { type: "get-something", parameters: GetSomethingQueryParameters }
-type GetSomethingQueryResult = { something: Something }
+DoSomethingCommand = { type: "do-something", data: DoSomethingCommandData }
+SomethingHappenedEvent = { type: "something-happened", data: SomethingHappenedEventData }
+GetSomethingQuery = { type: "get-something", parameters: GetSomethingQueryParameters }
+GetSomethingQueryResult = { something: Something }
 ```
 
-## Result and Rejection
+## Rejection
 
-`Result` is either a success with a value or a failure with an error. A
-`Rejection` names the violated invariant from the model. The user interface
-turns it into a message for the user.
+A violated invariant throws a `Rejection` that carries the invariant's name from
+the model. The runner compares it with `then.rejection.invariant`, the user
+interface turns it into a message for the user.
 
 ```plaintext
-Result<T, E> = ok(value: T) | fail(error: E)
-Rejection = { invariant: InvariantName }
+Rejection = error { invariant: InvariantName }
 ```
 
 ## Value Object and Entity
 
 An invariant of a value object or entity needs only the data of the value
-itself. A constructor function verifies it.
+itself. A constructor function verifies it and throws a `Rejection`.
 
 ```plaintext
-createSomething(data) → Result<Something, Rejection>
+createSomething(data) → Something, throws Rejection
 ```
 
 ## Aggregate and DCB
 
-- `initialState` – the state before any event.
-- `decide(state, command) → Result<Event[], Rejection>` – verifies the
-  invariants and decides which events to publish or rejects the command.
-- `evolve(state, event) → State` – applies an event to the state.
-- `consults(command) → EventQuery` – DCB only: the event types and tags the
+- `initialState`: the state before any event.
+- `decide(state, command) → Event[]`: checks the invariants, applies the
+  command's `constraints` and returns the events in the order they demand, or
+  throws a `Rejection`. An empty list is valid, for example for an idempotent
+  command.
+- `evolve(state, event) → State`: applies an event. It never fails and never
+  decides; normalization like trimming happens in `decide`, the event carries
+  the normalized value.
+- `consults(command) → EventQuery`: DCB only, the event types and tags the
   decision needs.
 
 ```plaintext
-decide(state, command) → Result<Event[], Rejection>
+decide(state, command) → Event[]
   match command.type
-    case ... → ok([events]) or fail({ invariant })
+    case ... → [events] or throw Rejection(invariant)
 
 evolve(state, event) → State
   match event.type
@@ -70,10 +85,12 @@ evolveAll(state, events) → State
 
 ## Read Model and Query
 
-- `initialReadModel` – the read model before any event.
-- `project(readModel, event) → ReadModel` – applies an event to the read model.
-- `<query>(readModel, query) → QueryResult` – answers a query from the read
-  model.
+- `initialReadModel`: the read model before any event.
+- `project(readModel, event) → ReadModel`: one branch per projection `rule`.
+  Events of other aggregates or bounded contexts come with their full reference.
+- `<query>(readModel, query) → QueryResult`: a pure function that applies the
+  parameter defaults of the schema and implements all `constraints` of the
+  query: filtering, ordering and derived values.
 
 ```plaintext
 project(readModel, event) → ReadModel
@@ -82,55 +99,29 @@ project(readModel, event) → ReadModel
 
 projectAll(readModel, events) → ReadModel
   fold events with project starting at readModel
-
-getSomething(readModel, query: GetSomethingQuery) → GetSomethingQueryResult
 ```
 
 ## Process Manager
 
 A trigger is an incoming event or a fired timer.
 
-- `initialState` – the state of a new instance.
-- `evolve(state, trigger) → State` – applies a trigger to the instance state.
-- `react(state, trigger) → Reaction` – decides the commands to emit and the
+- `initialState`: the state of a new instance.
+- `evolve(state, trigger) → State`: applies a trigger to the instance state.
+- `react(state, trigger) → Reaction`: decides the commands to emit and the
   timers to set or cancel, based on the state before the trigger.
-- `isEnded(state) → boolean` – whether the instance is retired.
+- `isEnded(state) → boolean`: whether the instance is retired.
 
 ```plaintext
 Reaction = { commands: Command[], setTimers: TimerName[], cancelTimers: TimerName[] }
 ```
 
-## Scenarios to Tests
+A policy is stateless: only `react(event) → Command[]`.
 
-Write one test for each scenario of the feature file and name it after the
-scenario. Take over the data of the scenario literally. Compare the outcome as a
-whole value, not field by field.
+## Tests
 
-Aggregate and DCB:
-
-- Given → `state = evolveAll(initialState, given)`
-- When → `result = decide(state, command)`
-- Then `events` → `result` is `ok(events)`; an empty list means the command was
-  idempotent
-- Then `rejection` → `result` is `fail({ invariant })`
-
-Read model:
-
-- Given → `readModel = projectAll(initialReadModel, given)`
-- When → `result = <query>(readModel, query)`
-- Then `result` → `result` equals the expected result
-- Then `readModel` → `readModel` equals the expected read model, the query is
-  not called
-
-Process manager:
-
-- Given → `state = evolveAll(initialState, given)`
-- When → `reaction = react(state, trigger)` and
-  `nextState = evolve(state, trigger)`
-- Then `emits`, `setTimers`, `cancelTimers` → the fields of `reaction`, missing
-  fields are empty
-- Then `state` → `nextState` equals the expected state
-- Then `ended` → `isEnded(nextState)` is true
-
-Write unit tests for each invariant of a value object or entity, with a valid
-and an invalid value.
+- The scenarios of the feature files run through the
+  [Given-When-Then runner](given-when-then-runner.md). Do not copy them into
+  test code. Register the unit with the runner to switch its scenarios from
+  pending to active.
+- Feature files do not cover value objects and entities. Write unit tests for
+  each of their invariants, with a valid and an invalid value.

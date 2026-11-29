@@ -1,9 +1,9 @@
 ---
 name: test-guidelines
 description:
-  Conventions for automated tests, like naming tests as specifications,
-  Arrange-Act-Assert and deterministic tests without test doubles in the domain.
-  Use when writing or changing tests.
+    Conventions for automated tests, like naming tests as specifications,
+    Arrange-Act-Assert and deterministic tests without test doubles in the
+    domain. Use when writing or changing tests.
 user-invocable: false
 ---
 

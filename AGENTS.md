@@ -14,7 +14,7 @@ other projects – it is not instructions for working on this repo.
 - Do not bump `version` in
   `plugins/muspellheim-shared/.claude-plugin/plugin.json` on your own. It is
   bumped only for a planned release and follows Semantic Versioning.
-- Keep the "Usage" list in `README.md` in sync with skills and hooks.
+- Keep the "Usage" list in `README.md` in sync with skills, agents and hooks.
 - Commits follow `plugins/muspellheim-shared/skills/commit-changes/SKILL.md`.
 
 ## Skills
@@ -47,3 +47,10 @@ Guidelines:
   programming language in a skill's `references/` folder.
 - Use `user-invocable: false` for guidelines other skills load, and
   `disable-model-invocation: true` for actions only I start.
+
+## Agents
+
+Agents live in `plugins/*/agents/`. Name an agent after its role, like
+`slice-implementer`. Let it preload the skills it works with instead of
+repeating them, and keep its own instructions to what differs from running the
+skill in the main conversation.

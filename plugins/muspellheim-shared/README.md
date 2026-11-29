@@ -70,6 +70,11 @@ Skills, used by Claude when they fit or invoked with
 - `commit-changes`: Commit with a Conventional Commits message, on `main` only
   after approval
 
+Agents, used by Claude when you ask for them:
+
+- `slice-implementer`: Implement one slice with `implement-slice` in an isolated
+  git worktree and commit it on the worktree's branch for you to merge
+
 Skills invoked only by you:
 
 - `release-version`: Release a version in `CHANGELOG.md`

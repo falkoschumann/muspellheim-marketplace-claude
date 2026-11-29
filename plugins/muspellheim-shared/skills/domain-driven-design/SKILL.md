@@ -33,9 +33,10 @@ not exist.
    Architecture Communication Canvas in `docs/README.md`, the backlog or
    specification and the code.
 2. **Offer discovery** when the domain or a new area of it is not yet
-   understood: [Event Storming](#event-storming) to find events, boundaries and
-   flows, [Domain Storytelling](#domain-storytelling) to understand how people
-   work. Skip it when I decline or the requirements are already precise.
+   understood: Event Storming to find events, boundaries and flows, Domain
+   Storytelling to understand how people work. Read
+   [Discovery](references/discovery.md) before you run it. Skip it when I
+   decline or the requirements are already precise.
 3. **Work in small increments**: strategic design first, then one bounded
    context or consistency unit at a time with its scenarios.
 4. **Lint after every increment** with `esdm lint --warnings-as-errors` and fix
@@ -57,40 +58,6 @@ not exist.
 - Collect open questions and contradictions and present them at the end of an
   increment instead of guessing. Record those we cannot clarify in the
   `description` of the affected document.
-
-## Event Storming
-
-Run the workshop in the conversation, from big picture through process level to
-design level, and map the stickies to core kinds:
-
-| Sticky          | ESDM                                                        |
-| --------------- | ----------------------------------------------------------- |
-| Domain event    | `event`, first scoped to the bounded context only           |
-| Command         | `command`                                                   |
-| Actor           | `actor`                                                     |
-| External system | `external-system`                                           |
-| Policy          | `policy` or `process-manager`                               |
-| Read model      | `read-model` with its `query`                               |
-| Aggregate       | `aggregate` or `dynamic-consistency-boundary`               |
-| Hotspot         | open question in the `description` of the affected document |
-
-Pivotal events and changes of language mark candidates for bounded contexts and
-subdomains. On the design level, name the invariants each consistency unit
-protects.
-
-ESDM has no timeline. The order of events survives in the Given-When-Then
-scenarios and in process managers.
-
-## Domain Storytelling
-
-- Let me tell the story sentence by sentence, and repeat each sentence in plain
-  language before you add it.
-- Start `as-is`, `coarse-grained`, `pure`. Refine or tell a `to-be` story only
-  when we need the detail. One story per scenario, consistent names across
-  stories, one file per story in `docs/domain/stories/`.
-- Derive candidates for the core model and let me decide: actors become
-  `actor`s, work objects hint at aggregates, entities or value objects,
-  activities at commands and events.
 
 ## Strategic Design
 

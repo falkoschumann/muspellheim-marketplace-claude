@@ -3,9 +3,8 @@
 Look at the running application with Playwright or a browser tool when one is
 available.
 
-Take a screenshot for every visual finding and save it in the scratchpad, unless
-the calling skill names another place. A screenshot is the evidence for a visual
-finding the way `file:line` is for code.
+Take a screenshot for every visual finding and save it next to the report. A
+screenshot is the evidence for a visual finding the way `file:line` is for code.
 
 ## 1. Accessibility Checks
 

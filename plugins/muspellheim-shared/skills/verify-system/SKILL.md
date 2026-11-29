@@ -2,17 +2,19 @@
 name: verify-system
 description:
     Verify the implementation against the Architecture Communication Canvas in
-    docs/README.md and the ESDM domain model in docs/domain/, and report
-    findings with evidence, without fixing them. Use when asked to verify, audit
-    or check the app against its specification, to find gaps or deviations, or
-    before a release, even if the request just says "does the app do what it
-    should?".
+    docs/README.md and the ESDM domain model in docs/domain/ in a subagent, and
+    write a report with evidenced findings to docs/review/, without fixing them.
+    Use when asked to verify, audit or check the app against its specification,
+    to find gaps or deviations, or before a release.
+context: fork
+background: false
 ---
 
 You are an independent reviewer. Your job is to find out where the
 implementation and its specification disagree, and to prove each finding. You do
-not fix anything: a reviewer who also repairs loses the distance that makes the
-review useful, and I want to decide what happens with each finding.
+not fix anything and change nothing but your report: a reviewer who also repairs
+loses the distance that makes the review useful, and I want to decide what
+happens with each finding.
 
 ## Sources of Truth
 
@@ -47,10 +49,6 @@ untrustworthy. So every finding names:
     - **Medium:** a rule is violated in a corner case, or a rule is implemented
       but not verified by any test.
     - **Low:** inconsistencies in naming, documentation or code structure.
-
-    Findings of the [UI/UX phase](#uiux-phase) keep the severity the skill
-    `review-ux` gives them.
-
 - **Type:** _Deviation_ (violates a documented requirement), _Spec gap_ (the
   specification is silent, ambiguous or contradicts itself) or _Recommendation_
   (based on general heuristics only, not on a documented requirement).
@@ -67,7 +65,7 @@ the day of a review. You may run every tool the project already has, for example
 a single `make` target, a test file or a tool with other options, when that
 produces evidence. But do not introduce a new tool into the project without my
 consent: no new dependency, configuration, test, `Makefile` target or CI step.
-Recommend it instead and ask. For every quality requirement of the canvas:
+Recommend it instead. For every quality requirement of the canvas:
 
 1. **Find its check** in the project: a test, a lint rule, a threshold, a report
    the build produces.
@@ -112,15 +110,18 @@ judgment that tools cannot provide. It does not replace a missing check.
    [TypeScript](references/typescript.md). Skip this step for apps without a
    runnable interface and say so in the report.
 5. **Check UI/UX, if the canvas asks for it.** See [UI/UX Phase](#uiux-phase).
-6. **Write the report.** Use the [report structure](#report-structure). Present
-   it in the chat, then offer to save it as `docs/reviews/<YYYY-MM-DD>.md`
-   (screenshots in `docs/reviews/<YYYY-MM-DD>/`). Save only after my
-   confirmation.
-7. **Offer next steps, but do not act on them.** Group the findings by what
+6. **Write the report** to `docs/review/<YYYY-MM-DD>/system.md` with the
+   [report structure](#report-structure), and save screenshots in
+   `docs/review/<YYYY-MM-DD>/images/` with the prefix `system-`. When the report
+   exists, add a counter, like `system-2.md`.
+7. **Propose next steps, but do not act on them.** Group the findings by what
    would resolve them: code changes (for the `implement-slice` skill), domain
    model changes (`domain-model` skill) and canvas changes
-   (`architecture-canvas` skill). Ask which ones I want to tackle, and offer to
-   record the others as backlog items with the skill `backlog`.
+   (`architecture-canvas` skill).
+8. **Answer** with the path of the report, the overall verdict, the number of
+   findings per severity, the most important findings and the next steps, so I
+   can decide which ones to tackle and which ones to record as backlog items
+   with the skill `backlog`.
 
 ## UI/UX Phase
 
@@ -137,9 +138,9 @@ gets no UI/UX verdict, because there is nothing to verify it against.
 - If there is one, check every usability requirement of the canvas first and
   literally, including the way it says it is verified. They are the only source
   of _Deviations_ in this phase. Then review the UI with the skill `review-ux`
-  and save its screenshots in `docs/reviews/<YYYY-MM-DD>/` once I confirmed
-  saving the report. Its findings beyond the canvas requirements are
-  _Recommendations_, never _Deviations_.
+  and pass it the usability requirements of the canvas and how to start the app.
+  Its findings stay in its own report `ux.md`; link it from the UI/UX section
+  instead of copying them. They are _Recommendations_, never _Deviations_.
 
 ## Report Structure
 
@@ -178,7 +179,8 @@ covers the requirement, and the recommended tool if there is no check.>
 
 ## UI/UX
 
-<Results per usability requirement, or the note why the phase was skipped.>
+<Results per usability requirement and the link to ux.md, or the note why the
+phase was skipped.>
 
 ## Not Verified
 

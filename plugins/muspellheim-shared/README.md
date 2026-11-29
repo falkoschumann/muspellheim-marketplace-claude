@@ -63,8 +63,9 @@ Skills, used by Claude when they fit or invoked with
   `docs/domain/`
 - `implement-slice`: Implement the application slice by slice, test-first
 - `verify-system`: Verify the implementation against the canvas and the domain
-  model and report findings with evidence
-- `review-ux`: Review usability as a CPUX-F expert against ISO 9241-110
+  model in a subagent and write a report to `docs/review/`
+- `review-ux`: Review usability as a CPUX-F expert against ISO 9241-110 in a
+  subagent and write a report to `docs/review/`
 - `changelog`: Add entries for changes noticeable to users to `CHANGELOG.md`
 - `commit-changes`: Commit with a Conventional Commits message, on `main` only
   after approval

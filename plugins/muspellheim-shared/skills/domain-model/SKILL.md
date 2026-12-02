@@ -30,8 +30,8 @@ not exist.
 ## Procedure
 
 1. **Gather what is already known.** Read the model with `esdm view`, then the
-   Architecture Communication Canvas in `docs/README.md`, the backlog or
-   specification and the code.
+   Architecture Communication Canvas in `docs/README.md`, the backlog item and
+   its change request in `docs/changes/`, or the specification, and the code.
 2. **Offer discovery** when the domain or a new area of it is not yet
    understood: Event Storming to find events, boundaries and flows, Domain
    Storytelling to understand how people work. Read

@@ -56,6 +56,8 @@ Skills, used by Claude when they fit or invoked with
 
 - `backlog`: Manage the prioritized task list in `BACKLOG.md` and propose the
   workflow steps an item needs
+- `change-request`: Record why a larger change was wanted, accepted or rejected
+  in `docs/changes/`
 - `architecture-canvas`: Document the architecture with the
   [Architecture Communication Canvas](https://canvas.arc42.org) in
   `docs/README.md`

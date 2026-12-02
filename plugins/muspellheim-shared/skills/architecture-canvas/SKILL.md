@@ -44,9 +44,9 @@ generated from [C4-PlantUML](https://github.com/plantuml-stdlib/C4-PlantUML):
 
 ## Procedure
 
-1. **Gather what is already known.** Read the README, the backlog, the domain
-   model, the changelog, the build and dependency files and the code structure.
-   Answer as many guiding questions as possible from them.
+1. **Gather what is already known.** Read the README, the backlog and its change
+   requests, the domain model, the changelog, the build and dependency files and
+   the code structure. Answer as many guiding questions as possible from them.
 2. **Interview me about the gaps.** Ask one question at a time, in the order of
    the template sections. State what you derived and ask me to confirm or
    correct it instead of asking open questions about known facts.

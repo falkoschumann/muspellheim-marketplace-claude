@@ -19,7 +19,11 @@ GitHub Flavored Markdown task list.
 ## Changes
 
 - List order is priority: higher up means more important.
-- Mark completed items as `[x]` and leave them in place.
+- Keep each item short, like a title. When the reason for an item is not
+  obvious, or it needs scope, attachments or open questions, propose a change
+  request with the skill `change-request` and link it from the item.
+- Mark completed items as `[x]` and leave them in place until I clean up the
+  backlog. Deleting an item keeps its change request.
 - Propose new, reworded, reordered or deleted items when they are necessary or
   useful, with a short reason. Apply them only after my confirmation.
 

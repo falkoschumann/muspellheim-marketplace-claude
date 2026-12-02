@@ -19,11 +19,13 @@ and report why.
 - The **Architecture Communication Canvas** in `docs/README.md` decides _how_:
   technologies, module boundaries, persistence, quality requirements and core
   decisions, and links external specifications.
-- The **backlog item** may add acceptance criteria for the user interface.
+- The **backlog item** and its change request in `docs/changes/` may add
+  acceptance criteria for the user interface.
 
-Never change the model, the schemas, the canvas or the ADRs in
-`docs/decisions/`. They are changed with the skills `domain-model`,
-`architecture-canvas` and `decision-record`, which need me.
+Never change the model, the schemas, the canvas, the ADRs in `docs/decisions/`
+or the change requests in `docs/changes/`. They are changed with the skills
+`domain-model`, `architecture-canvas`, `decision-record` and `change-request`,
+which need me.
 
 ## Stop or Decide
 
@@ -66,8 +68,8 @@ scenario pending. It extends `make check` with type check and tests.
       view that shows the result of a command, the commands an automation sends.
     - The canvas decides the technologies, the module structure and the
       persistence the slice needs.
-    - For a UI part, the backlog item or a specification linked from the canvas
-      says what the user sees and does.
+    - For a UI part, the backlog item, its change request or a specification
+      linked from the canvas says what the user sees and does.
 2. Read the matching language reference, like
    [TypeScript](references/typescript.md). Without one, use the idiomatic
    equivalents.

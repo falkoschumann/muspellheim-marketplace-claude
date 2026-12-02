@@ -21,8 +21,9 @@ and report why.
   decisions, and links external specifications.
 - The **backlog item** may add acceptance criteria for the user interface.
 
-Never change the model, the schemas or the canvas. They are changed with the
-skills `domain-model` and `architecture-canvas`, which need me.
+Never change the model, the schemas, the canvas or the ADRs in
+`docs/decisions/`. They are changed with the skills `domain-model`,
+`architecture-canvas` and `decision-record`, which need me.
 
 ## Stop or Decide
 

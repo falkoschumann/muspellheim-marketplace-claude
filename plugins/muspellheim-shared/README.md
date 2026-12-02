@@ -59,6 +59,8 @@ Skills, used by Claude when they fit or invoked with
 - `architecture-canvas`: Document the architecture with the
   [Architecture Communication Canvas](https://canvas.arc42.org) in
   `docs/README.md`
+- `decision-record`: Justify architecture decisions with
+  [MADR](https://adr.github.io/madr/) in `docs/decisions/`
 - `domain-model`: Model the domain with [ESDM](https://www.esdm.io) in
   `docs/domain/`
 - `implement-slice`: Implement the application slice by slice, test-first

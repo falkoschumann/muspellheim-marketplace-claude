@@ -82,6 +82,7 @@ truth. Propose to add the generated HTML file to `.gitignore`.
 - Give each risk its consequence, and a measure when one is known.
 - Do not duplicate details that live elsewhere, like the domain model or the
   backlog. Link to them instead.
-- Recommend an Architecture Decision Record (ADR) for each decision that is not
-  obvious or trivial, and link to it under `docs/decisions/`.
+- Recommend an Architecture Decision Record (ADR) for each core decision that is
+  not obvious or trivial, write it with the skill `decision-record`, and link to
+  it from the decision.
 - When the canvas contradicts the code, tell me and ask which one is right.

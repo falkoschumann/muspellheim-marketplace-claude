@@ -61,8 +61,9 @@ not exist.
 
 ## Strategic Design
 
-- Model the `domain` and its `subdomain`s with their classification (`core`,
-  `supporting`, `generic`).
+- Model the `domain`. Add `subdomain`s with their classification (`core`,
+  `supporting`, `generic`) only when there are several bounded contexts and the
+  classification guides where to invest.
 - Cut `bounded-context`s along the language. Maintain each `ubiquitousLanguage`
   while we model: every agreed term gets a definition, rejected terms go into
   `avoid`.

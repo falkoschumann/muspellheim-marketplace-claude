@@ -108,9 +108,12 @@ In an aggregate, omit the aggregate name from commands and events (`create`,
 - Follow `x-esdm-project-layout` with these choices: each bounded context
   directory has its `bounded-context.esdm.yaml`, and there is one file per
   aggregate, DCB, read model and process manager together with its commands,
-  events and queries, and one per entity and value object. Name it after the
-  element without a type suffix (`todo-list.esdm.yaml`). Its scenarios go next
-  to it in `<name>.feature.esdm.yaml`.
+  events and queries. Name it after the element without a type suffix
+  (`todo-list.esdm.yaml`). Its scenarios go next to it in
+  `<name>.feature.esdm.yaml`.
+- An entity of an aggregate goes into the aggregate's file. Entities of DCBs
+  have no single owner and go into `entities.esdm.yaml`, all value objects into
+  `value-objects.esdm.yaml`.
 - Start each document with `# $schema: <path>` relative to the file, also in
   multi-document files.
 - Reference shared schemas with `$ref` in the

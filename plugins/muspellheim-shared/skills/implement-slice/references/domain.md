@@ -40,30 +40,32 @@ GetSomethingQueryResult = { something: Something }
 
 ## Rejection
 
-A violated invariant throws a `Rejection` that carries the invariant's name from
-the model. The runner compares it with `then.rejection.invariant`, the user
+A violated invariant results in a `Rejection` that carries the invariant's name
+from the model. Return it as a value, like a result type, or throw it as an
+exception, whichever is idiomatic in the language; the language reference says
+which. The runner compares it with `then.rejection.invariant`, the user
 interface turns it into a message for the user.
 
 ```plaintext
-Rejection = error { invariant: InvariantName }
+Rejection = { invariant: InvariantName }
 ```
 
 ## Value Object and Entity
 
 An invariant of a value object or entity needs only the data of the value
-itself. A constructor function verifies it and throws a `Rejection`.
+itself. A constructor function verifies it and rejects with a `Rejection`.
 
 ```plaintext
-createSomething(data) → Something, throws Rejection
+createSomething(data) → Something or Rejection
 ```
 
 ## Aggregate and DCB
 
 - `initialState`: the state before any event.
-- `decide(state, command) → Event[]`: checks the invariants, applies the
-  command's `constraints` and returns the events in the order they demand, or
-  throws a `Rejection`. An empty list is valid, for example for an idempotent
-  command.
+- `decide(state, command) → Event[] or Rejection`: checks the invariants,
+  applies the command's `constraints` and returns the events in the order they
+  demand, or rejects with a `Rejection`. An empty list is valid, for example for
+  an idempotent command.
 - `evolve(state, event) → State`: applies an event. It never fails and never
   decides; normalization like trimming happens in `decide`, the event carries
   the normalized value.
@@ -71,9 +73,9 @@ createSomething(data) → Something, throws Rejection
   decision needs.
 
 ```plaintext
-decide(state, command) → Event[]
+decide(state, command) → Event[] or Rejection
   match command.type
-    case ... → [events] or throw Rejection(invariant)
+    case ... → [events] or Rejection(invariant)
 
 evolve(state, event) → State
   match event.type

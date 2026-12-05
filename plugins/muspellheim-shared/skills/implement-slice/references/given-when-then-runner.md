@@ -20,16 +20,16 @@ feature variant.
   into a command `{ type: command, data }` or a query
   `{ type: query, parameters }`.
 - Dispatch on the key in `scope`:
-    - **`aggregate`, `dynamicConsistencyBoundary`:** fold `given` with `evolve`
-      from `initialState`, run `decide`. Expect `then.events` as the exact,
-      ordered list, or a thrown `Rejection` whose invariant equals
-      `then.rejection.invariant`.
-    - **`readModel`:** fold `given` with `project` from `initialReadModel`.
-      Expect `then.readModel` to equal the read model, or run the query and
-      expect `then.result`.
-    - **`processManager`:** fold `given` with `evolve`, then run `react` and
-      `evolve` with the trigger. Compare `emits`, `setTimers`, `cancelTimers`,
-      `state` and `ended` when present; missing lists are empty.
+  - **`aggregate`, `dynamicConsistencyBoundary`:** fold `given` with `evolve`
+    from `initialState`, run `decide`. Expect `then.events` as the exact,
+    ordered list, or a `Rejection` whose invariant equals
+    `then.rejection.invariant`.
+  - **`readModel`:** fold `given` with `project` from `initialReadModel`. Expect
+    `then.readModel` to equal the read model, or run the query and expect
+    `then.result`.
+  - **`processManager`:** fold `given` with `evolve`, then run `react` and
+    `evolve` with the trigger. Compare `emits`, `setTimers`, `cancelTimers`,
+    `state` and `ended` when present; missing lists are empty.
 - Look up the implementation by model name in a registry per bounded context,
   like `{ aggregates: { "todo-list": { initialState, decide, evolve } } }`.
 - Mark the scenarios of units the registry does not know yet as pending. Once

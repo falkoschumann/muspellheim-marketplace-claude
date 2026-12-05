@@ -45,12 +45,28 @@ type GetSomethingQuery = Readonly<{
 
 ## Rejection
 
+Return the `Rejection` as a value; throw only for programming errors and
+failures of the shell. A caller that gets a `Rejection` returns it unchanged.
+
 ```typescript
-class Rejection extends Error {
-    constructor(readonly invariant: string) {
-        super(`Rejected: ${invariant}`);
-        this.name = "Rejection";
-    }
+type Rejection = Readonly<{ type: "rejection"; invariant: string }>;
+
+function reject(invariant: string): Rejection {
+    return { type: "rejection", invariant };
+}
+
+function isRejection(value: unknown): value is Rejection {
+    return (
+        typeof value === "object" &&
+        value !== null &&
+        "type" in value &&
+        value.type === "rejection"
+    );
+}
+
+function createTitle(value: string): Title | Rejection {
+    const title = value.trim();
+    return title === "" ? reject("title-not-empty") : title;
 }
 ```
 
@@ -61,9 +77,15 @@ const initialState: State = {
     // ...
 };
 
-function decide(state: State, command: Command): Event[] {
+type Decision = Event[] | Rejection;
+
+function decide(state: State, command: Command): Decision {
     switch (command.type) {
-        // ... return [events] or throw new Rejection("invariant-name")
+        case "add-todo": {
+            const title = createTitle(command.data.title);
+            if (isRejection(title)) return title;
+            // ... return [events] or reject("invariant-name")
+        }
     }
 }
 
@@ -175,17 +197,15 @@ function lookup(scope) {
 function run(scope, unit, { given = [], when, then }) {
     if (scope.aggregate) {
         const state = unit.evolveAll(unit.initialState, given.map(toEvent));
-        const decide = () =>
-            unit.decide(state, { type: when.command, data: when.data });
-        if (then.rejection) {
-            expect(decide).toThrow(
-                expect.objectContaining({
-                    invariant: then.rejection.invariant,
-                }),
-            );
-        } else {
-            expect(decide()).toEqual(then.events.map(toEvent));
-        }
+        const result = unit.decide(state, {
+            type: when.command,
+            data: when.data,
+        });
+        expect(result).toEqual(
+            then.rejection
+                ? { type: "rejection", invariant: then.rejection.invariant }
+                : then.events.map(toEvent),
+        );
     } else {
         const readModel = unit.projectAll(
             unit.initialReadModel,

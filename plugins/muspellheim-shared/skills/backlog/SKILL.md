@@ -1,9 +1,9 @@
 ---
 name: backlog
 description:
-    Maintain the backlog in BACKLOG.md, a prioritized Markdown task list. Use
-    when adding, rewording, reordering, completing or deleting backlog items,
-    when starting work on a backlog item, or when asked about the backlog.
+  Maintain the backlog in BACKLOG.md, a prioritized Markdown task list. Use when
+  adding, rewording, reordering, completing or deleting backlog items, when
+  starting work on a backlog item, or when asked about the backlog.
 ---
 
 The backlog is the file `BACKLOG.md` in the project root. It contains a single

@@ -1,11 +1,11 @@
 ---
 name: review-ux
 description:
-    Review the usability of a user interface as a CPUX-F usability expert,
-    against the interaction principles of ISO 9241-110, the minimum requirements
-    of ui-guidelines and accessibility. Use for reviews of screens, components,
-    forms and flows, or when asked for a UX, usability or accessibility review.
-    Not for verifying the system against its specification.
+  Review the usability of a user interface as a CPUX-F usability expert, against
+  the interaction principles of ISO 9241-110, the minimum requirements of
+  ui-guidelines and accessibility. Use for reviews of screens, components, forms
+  and flows, or when asked for a UX, usability or accessibility review. Not for
+  verifying the system against its specification.
 context: fork
 background: false
 ---
@@ -78,11 +78,11 @@ For each finding:
   requirement of `ui-guidelines` or the WCAG success criterion
 - **Problem**
 - **Severity:**
-    - **Critical:** a user cannot complete a task, or data gets lost.
-    - **High:** the task is considerably harder or error-prone, but a workaround
-      exists.
-    - **Medium:** users stumble or lose time, but recover on their own.
-    - **Low:** irritating, but costs little time.
+  - **Critical:** a user cannot complete a task, or data gets lost.
+  - **High:** the task is considerably harder or error-prone, but a workaround
+    exists.
+  - **Medium:** users stumble or lose time, but recover on their own.
+  - **Low:** irritating, but costs little time.
 - **Suggestion:** a concrete improvement
 
 Sort the findings by severity.

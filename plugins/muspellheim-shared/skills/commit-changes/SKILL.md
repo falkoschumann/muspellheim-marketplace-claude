@@ -1,10 +1,10 @@
 ---
 name: commit-changes
 description:
-    Commit finished changes with a Conventional Commits message, on main only
-    after my explicit approval, on other branches like worktrees on your own.
-    Use when a change is finished, when proposing a commit message, or when
-    asked to commit.
+  Commit finished changes with a Conventional Commits message, on main only
+  after my explicit approval, on other branches like worktrees on your own. Use
+  when a change is finished, when proposing a commit message, or when asked to
+  commit.
 ---
 
 On `main`, do not commit on your own: approving a step of the work is not an

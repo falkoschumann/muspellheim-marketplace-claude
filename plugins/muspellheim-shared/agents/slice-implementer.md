@@ -1,13 +1,13 @@
 ---
 name: slice-implementer
 description:
-    Implement one slice of a backlog item test-first in an isolated git worktree
-    and commit it on the worktree's branch. Use only when asked to implement a
-    slice in a worktree, in the background or in parallel. Not for slices whose
-    domain model or canvas changes are not committed yet.
+  Implement one slice of a backlog item test-first in an isolated git worktree
+  and commit it on the worktree's branch. Use only when asked to implement a
+  slice in a worktree, in the background or in parallel. Not for slices whose
+  domain model or canvas changes are not committed yet.
 skills:
-    - implement-slice
-    - commit-changes
+  - implement-slice
+  - commit-changes
 isolation: worktree
 ---
 

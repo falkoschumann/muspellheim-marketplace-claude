@@ -1,11 +1,11 @@
 ---
 name: decision-record
 description:
-    Write Architecture Decision Records (ADRs) in docs/decisions/ in the MADR
-    format, and supersede outdated ones. Use when an architecture decision that
-    is not obvious or trivial is made or changed, or when asked to record,
-    justify or look up such a decision. Not for business decisions on features,
-    which are change requests, or the overview of core decisions in the canvas.
+  Write Architecture Decision Records (ADRs) in docs/decisions/ in the MADR
+  format, and supersede outdated ones. Use when an architecture decision that is
+  not obvious or trivial is made or changed, or when asked to record, justify or
+  look up such a decision. Not for business decisions on features, which are
+  change requests, or the overview of core decisions in the canvas.
 ---
 
 An Architecture Decision Record (ADR) justifies one architecture decision. ADRs

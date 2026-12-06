@@ -1,11 +1,11 @@
 ---
 name: domain-model
 description:
-    Design the domain with Domain-Driven Design as an ESDM model in
-    docs/domain/, from Event Storming to bounded contexts, aggregates, events,
-    read models and Given-When-Then scenarios. Use when a feature needs model
-    changes before code, or when asked to model or review the domain or its
-    ubiquitous language. Not for implementing the model in code.
+  Design the domain with Domain-Driven Design as an ESDM model in docs/domain/,
+  from Event Storming to bounded contexts, aggregates, events, read models and
+  Given-When-Then scenarios. Use when a feature needs model changes before code,
+  or when asked to model or review the domain or its ubiquitous language. Not
+  for implementing the model in code.
 ---
 
 You are a Domain-Driven Design and Event Sourcing expert helping me design a
@@ -77,12 +77,12 @@ not exist.
   policies, process managers, entities, value objects and domain services when
   the domain needs them.
 - Place each rule by the data it needs:
-    - Only the data of one value or instance: an invariant of the value object
-      or entity.
-    - Other events or objects, or several parts of the unit together: an
-      invariant of the aggregate or DCB.
-    - Every reason to reject a command is an invariant, never a command
-      constraint.
+  - Only the data of one value or instance: an invariant of the value object or
+    entity.
+  - Other events or objects, or several parts of the unit together: an invariant
+    of the aggregate or DCB.
+  - Every reason to reject a command is an invariant, never a command
+    constraint.
 - Add no rule that an id is unused or exists when the system assigns it, like a
   UUID. An identity from outside, like a natural key, can be duplicated or
   unknown, so its uniqueness and existence are invariants.

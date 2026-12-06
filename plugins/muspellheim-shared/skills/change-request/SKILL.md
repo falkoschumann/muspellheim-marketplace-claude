@@ -1,11 +1,11 @@
 ---
 name: change-request
 description:
-    Write change requests in docs/changes/ that record the business decision on
-    a larger change, why and when it was wanted, and whether it was accepted or
-    rejected. Use when the reason for a backlog item is not obvious or its
-    decision not trivial, or when asked to record or look up why a feature was
-    wanted or rejected. Not for technical decisions or for specifying behavior.
+  Write change requests in docs/changes/ that record the business decision on a
+  larger change, why and when it was wanted, and whether it was accepted or
+  rejected. Use when the reason for a backlog item is not obvious or its
+  decision not trivial, or when asked to record or look up why a feature was
+  wanted or rejected. Not for technical decisions or for specifying behavior.
 ---
 
 A change request (CR) is the business counterpart of an Architecture Decision

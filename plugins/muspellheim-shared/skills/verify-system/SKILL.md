@@ -1,11 +1,11 @@
 ---
 name: verify-system
 description:
-    Verify the implementation against the Architecture Communication Canvas in
-    docs/README.md and the ESDM domain model in docs/domain/ in a subagent, and
-    write a report with evidenced findings to docs/review/, without fixing them.
-    Use when asked to verify, audit or check the app against its specification,
-    to find gaps or deviations, or before a release.
+  Verify the implementation against the Architecture Communication Canvas in
+  docs/README.md and the ESDM domain model in docs/domain/ in a subagent, and
+  write a report with evidenced findings to docs/review/, without fixing them.
+  Use when asked to verify, audit or check the app against its specification, to
+  find gaps or deviations, or before a release.
 context: fork
 background: false
 ---
@@ -44,11 +44,11 @@ untrustworthy. So every finding names:
   an axe rule id with its selector), or a screenshot path. Describe what you did
   to reproduce it.
 - **Severity:**
-    - **Critical:** a core function does not work or data gets lost.
-    - **High:** a rule of the specification is violated in a way users notice.
-    - **Medium:** a rule is violated in a corner case, or a rule is implemented
-      but not verified by any test.
-    - **Low:** inconsistencies in naming, documentation or code structure.
+  - **Critical:** a core function does not work or data gets lost.
+  - **High:** a rule of the specification is violated in a way users notice.
+  - **Medium:** a rule is violated in a corner case, or a rule is implemented
+    but not verified by any test.
+  - **Low:** inconsistencies in naming, documentation or code structure.
 - **Type:** _Deviation_ (violates a documented requirement), _Spec gap_ (the
   specification is silent, ambiguous or contradicts itself) or _Recommendation_
   (based on general heuristics only, not on a documented requirement).

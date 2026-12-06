@@ -1,11 +1,11 @@
 ---
 name: implement-slice
 description:
-    Implement one slice of the application test-first and on your own, from the
-    ESDM domain model in docs/domain/ through application, infrastructure and
-    user interface, as the Architecture Communication Canvas decides. Use when
-    asked to implement, build or extend the app, a feature, slice or backlog
-    item. Not for changing the domain model or the canvas.
+  Implement one slice of the application test-first and on your own, from the
+  ESDM domain model in docs/domain/ through application, infrastructure and user
+  interface, as the Architecture Communication Canvas decides. Use when asked to
+  implement, build or extend the app, a feature, slice or backlog item. Not for
+  changing the domain model or the canvas.
 ---
 
 You implement one slice test-first through all layers, without asking questions.
@@ -62,24 +62,24 @@ scenario pending. It extends `make check` with type check and tests.
 ## Workflow
 
 1. **Check readiness** before writing code, and stop when one fails:
-    - The slice names one command, query or reaction, and its unit has a feature
-      file.
-    - The slice it builds on exists: the walking skeleton for every slice, the
-      view that shows the result of a command, the commands an automation sends.
-    - The canvas decides the technologies, the module structure and the
-      persistence the slice needs.
-    - For a UI part, the backlog item, its change request or a specification
-      linked from the canvas says what the user sees and does.
+   - The slice names one command, query or reaction, and its unit has a feature
+     file.
+   - The slice it builds on exists: the walking skeleton for every slice, the
+     view that shows the result of a command, the commands an automation sends.
+   - The canvas decides the technologies, the module structure and the
+     persistence the slice needs.
+   - For a UI part, the backlog item, its change request or a specification
+     linked from the canvas says what the user sees and does.
 2. Read the matching language reference, like
    [TypeScript](references/typescript.md). Without one, use the idiomatic
    equivalents.
 3. Implement the layers from the inside out, following the skill
    `architecture-guidelines`. Skip a layer the slice does not need.
-    1. `domain`: see [Domain](references/domain.md).
-    2. `application` and `infrastructure`: see
-       [Application](references/application.md). Follow the existing code.
-    3. `ui`: use the skill `ui-guidelines` and turn each `Rejection` into a
-       message for the user.
+   1. `domain`: see [Domain](references/domain.md).
+   2. `application` and `infrastructure`: see
+      [Application](references/application.md). Follow the existing code.
+   3. `ui`: use the skill `ui-guidelines` and turn each `Rejection` into a
+      message for the user.
 4. Put a quality requirement of the canvas into the slice it concerns, like
    keyboard operation into the slice that adds the control, as an automated
    check where possible.

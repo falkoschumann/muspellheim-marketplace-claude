@@ -82,6 +82,11 @@ truth. Propose to add the generated HTML file to `.gitignore`.
 - Give each risk its consequence, and a measure when one is known.
 - Do not duplicate details that live elsewhere, like the domain model or the
   backlog. Link to them instead.
+- When the system persists data, record in "Core Decisions" whether it stores
+  events or state. Store events when history matters, when several read models
+  are built from the same events, or when the system is meant to be event
+  sourced; store state when only the current state matters and the storage is
+  simple, like a browser's `localStorage`.
 - Recommend an Architecture Decision Record (ADR) for each core decision that is
   not obvious or trivial, write it with the skill `decision-record`, and link to
   it from the decision.

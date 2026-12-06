@@ -40,7 +40,7 @@ GetSomethingQueryResult = { something: Something }
 
 ## Rejection
 
-A violated invariant results in a `Rejection` that carries the invariant's name
+A violated invariant results in a rejection that carries the invariant's name
 from the model. Return it as a value, like a result type, or throw it as an
 exception, whichever is idiomatic in the language; the language reference says
 which. The runner compares it with `then.rejection.invariant`, the user
@@ -53,7 +53,8 @@ Rejection = { invariant: InvariantName }
 ## Value Object and Entity
 
 An invariant of a value object or entity needs only the data of the value
-itself. A constructor function verifies it and rejects with a `Rejection`.
+itself. A constructor function verifies it and rejects when a invariant is
+violated.
 
 ```plaintext
 createSomething(data) → Something or Rejection
@@ -80,9 +81,6 @@ decide(state, command) → Event[] or Rejection
 evolve(state, event) → State
   match event.type
     case ... → new state
-
-evolveAll(state, events) → State
-  fold events with evolve starting at state
 ```
 
 ## Read Model and Query
@@ -98,9 +96,6 @@ evolveAll(state, events) → State
 project(readModel, event) → ReadModel
   match event.type
     case ... → new read model
-
-projectAll(readModel, events) → ReadModel
-  fold events with project starting at readModel
 ```
 
 ## Process Manager

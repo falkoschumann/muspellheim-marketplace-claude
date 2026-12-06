@@ -2,7 +2,9 @@
 
 - [Conventions](#conventions)
 - [Types](#types)
-- [Rejection](#rejection)
+- [Result](#result)
+- [Value Object](#value-object)
+- [Entity](#entity)
 - [Aggregate and DCB](#aggregate-and-dcb)
 - [Read Model and Query](#read-model-and-query)
 - [Process Manager](#process-manager)
@@ -10,123 +12,139 @@
 
 ## Conventions
 
-- Place the code in `src/`, unless the project conventions say otherwise.
-- Define data with `type` wrapped in `Readonly<>` and behavior with `interface`.
-  Contracts of the shell like services, gateways and repositories are an
-  `interface`.
-- Use camelCase for values and functions and PascalCase for types
-  (`DoSomethingCommand`). The `type` of a message keeps the ESDM name
-  (`"do-something"`).
+Example directory structure:
+
+```plaintext
+src/
+├── application/               # use cases, ports
+├── domain/                    # functional core, pure, no I/O
+│   ├── bounded-context/       # a bounded context per folder
+│   |   ├── aggregate.ts       # aggregate: commands, events, state, decide, evolve
+│   |   ├── dcb.ts             # DCB: commands, decide, evolve, consults
+│   |   ├── events.ts          # events without aggregate
+│   |   ├── read-model.ts      # read-model: queries, schema, projection
+│   |   ├── entities.ts        # all entities
+│   |   └── value-objects.ts   # all value objects
+|   └── process-manager.ts     # process manager: react, evolve
+├── infrastructure/            # adapters: Postgres, outbox, ACL
+├── ui/                        # GUI, HTTP, inbound events, DTO parser
+└── index.ts                   # composition root
+```
 
 ## Types
 
-- `object` → `Readonly<{ … }>`, `array` → `readonly T[]`
+- `object` → `Readonly<{ … }>`
+- `array` → `readonly T[]`
 - `oneOf` → union, mark the properties of the other alternatives as `?: never`
 - `allOf` → intersection
 - `enum` or `const` → union of literal types
 - `$ref` → the referenced type
 
-```typescript
-type DoSomethingCommand = Readonly<{
-    type: "do-something";
-    data: DoSomethingCommandData;
-}>;
+## Result
 
-type SomethingHappenedEvent = Readonly<{
-    type: "something-happened";
-    data: SomethingHappenedEventData;
-}>;
-
-type GetSomethingQuery = Readonly<{
-    type: "get-something";
-    parameters: GetSomethingQueryParameters;
-}>;
-```
-
-## Rejection
-
-Return the `Rejection` as a value; throw only for programming errors and
-failures of the shell. A caller that gets a `Rejection` returns it unchanged.
+Domain errors are return values, not exceptions.
 
 ```typescript
-type Rejection = Readonly<{ type: "rejection"; invariant: string }>;
+export type Result<T, E = string> =
+  | { readonly ok: true; readonly value: T }
+  | { readonly ok: false; readonly error: E };
 
-function reject(invariant: string): Rejection {
-    return { type: "rejection", invariant };
-}
+export const Result = Object.freeze({
+  ok: <T>(value: T): Result<T, never> => ({ ok: true, value }),
+  error: <E>(error: E): Result<never, E> => ({ ok: false, error }),
+});
+```
 
-function isRejection(value: unknown): value is Rejection {
-    return (
-        typeof value === "object" &&
-        value !== null &&
-        "type" in value &&
-        value.type === "rejection"
-    );
-}
+## Value Object
 
-function createTitle(value: string): Title | Rejection {
-    const title = value.trim();
-    return title === "" ? reject("title-not-empty") : title;
+Define a value object as branded type and create them via factory method and
+validate invariants.
+
+```typescript
+export type Cent = number & { readonly __brand: "Cent" };
+
+export function moneyFromCents(value: number): Result<Cent> {
+  return Number.isInteger(value) && value >= 0
+    ? Result.ok(value as Cent)
+    : Result.error("invalid-amount");
 }
 ```
+
+## Entity
+
+Provide a factory method to create and validate invariants.
 
 ## Aggregate and DCB
 
+Define commands and events as typed objects. Use a factory method to parse a
+command and validate invariants of value objects and entities from a DTO.
+
 ```typescript
-const initialState: State = {
-    // ...
-};
+type InvoiceCommand =
+  { type: "create-draft"; data: {} } | { type: "issue-invoice"; data: {} };
 
-type Decision = Event[] | Rejection;
-
-function decide(state: State, command: Command): Decision {
-    switch (command.type) {
-        case "add-todo": {
-            const title = createTitle(command.data.title);
-            if (isRejection(title)) return title;
-            // ... return [events] or reject("invariant-name")
-        }
-    }
+function createDraft({ amount }: { amount: number }): InvoiceCommand {
+  return {
+    type: "create-draft",
+    data: { amount: moneyFromCents(amount) /* ... */ },
+  };
 }
 
-function evolve(state: State, event: Event): State {
-    switch (event.type) {
-        // ...
+type InvoiceEvent =
+  { type: "draft-created"; data: {} } | { type: "invoice-issued"; data: {} };
+
+function decide(
+  state: InvoiceState | undefined,
+  command: InvoiceCommand,
+): Result<InvoiceEvent[]> {
+  switch (command.type) {
+    case "create-draft": {
+      // ... return Result.ok([events]) or Result.error("invariant-name")
     }
+  }
 }
 
-function evolveAll(state: State, events: readonly Event[]): State {
-    return events.reduce(evolve, state);
+function evolve(
+  state: InvoiceState | undefined,
+  event: InvoiceEvent,
+): InvoiceState {
+  switch (event.type) {
+    case "draft-created": {
+      // ... return new state
+    }
+  }
 }
 
 // DCB only
 function consults(command: Command): EventQuery {
-    // ...
+  // ...
 }
 ```
 
 ## Read Model and Query
 
+Define queries as typed objects. Use a factory method to parse a query and
+validate invariants of value objects and entities from a DTO.
+
 ```typescript
-const initialReadModel: ReadModel = {
-    // ...
-};
-
-function project(readModel: ReadModel, event: Event): ReadModel {
-    switch (event.type) {
-        // ...
+function project(
+  readModel: InvoiceReadModel | undefined,
+  event: InvoiceEvent,
+): InvoiceReadModel {
+  switch (event.type) {
+    case "draft-created": {
+      // ... return new read model
     }
+  }
 }
 
-function projectAll(readModel: ReadModel, events: readonly Event[]): ReadModel {
-    return events.reduce(project, readModel);
-}
+type InvoiceQuery = { type: "get-invoice"; parameters: {} };
 
-function getSomething(
-    readModel: ReadModel,
-    query: GetSomethingQuery,
-): GetSomethingQueryResult {
-    // ...
+function getInvoice(
+  readModel: InvoiceReadModel,
+  query: InvoiceQuery,
+): InvoiceQueryResult {
+  // ...
 }
 ```
 
@@ -136,21 +154,21 @@ function getSomething(
 type Trigger = Event | Readonly<{ type: "timer"; timer: TimerName }>;
 
 type Reaction = Readonly<{
-    commands: readonly Command[];
-    setTimers: readonly TimerName[];
-    cancelTimers: readonly TimerName[];
+  commands: readonly Command[];
+  setTimers: readonly TimerName[];
+  cancelTimers: readonly TimerName[];
 }>;
 
-function evolve(state: State, trigger: Trigger): State {
-    // ...
+function react(state: State, trigger: Trigger): Reaction {
+  // ...
 }
 
-function react(state: State, trigger: Trigger): Reaction {
-    // ...
+function evolve(state: State, trigger: Trigger): State {
+  // ...
 }
 
 function isEnded(state: State): boolean {
-    // ...
+  // ...
 }
 ```
 
@@ -164,65 +182,65 @@ import { readFileSync } from "node:fs";
 import { globSync } from "glob";
 import { parseAllDocuments } from "yaml";
 import { describe, expect, it } from "vitest";
+
 import { registry } from "./registry";
 
 const features = globSync("docs/domain/**/*.esdm.yaml", {
-    ignore: "docs/domain/schemas/**",
+  ignore: "docs/domain/schemas/**",
 })
-    .flatMap((file) => parseAllDocuments(readFileSync(file, "utf8")))
-    .map((doc) => doc.toJS())
-    .filter((doc) => doc?.kind === "feature");
+  .flatMap((file) => parseAllDocuments(readFileSync(file, "utf8")))
+  .map((doc) => doc.toJS())
+  .filter((doc) => doc?.kind === "feature");
 
 const toEvent = ({ event, data }) => ({ type: event, data });
 
 for (const feature of features) {
-    describe(feature.name, () => {
-        const unit = lookup(feature.scope);
-        for (const scenario of feature.scenarios) {
-            if (unit) {
-                it(scenario.name, () => run(feature.scope, unit, scenario));
-            } else {
-                it.todo(scenario.name);
-            }
-        }
-    });
+  describe(feature.name, () => {
+    const unit = lookup(feature.scope);
+    for (const scenario of feature.scenarios) {
+      if (unit) {
+        it(scenario.name, () => run(feature.scope, unit, scenario));
+      } else {
+        it.todo(scenario.name);
+      }
+    }
+  });
 }
 
 function lookup(scope) {
-    if (scope.aggregate) return registry.aggregates[scope.aggregate];
-    if (scope.readModel) return registry.readModels[scope.readModel];
-    throw new Error(`Unsupported feature scope ${JSON.stringify(scope)}`);
+  if (scope.aggregate) return registry.aggregates[scope.aggregate];
+  if (scope.readModel) return registry.readModels[scope.readModel];
+  throw new Error(`Unsupported feature scope ${JSON.stringify(scope)}`);
 }
 
 function run(scope, unit, { given = [], when, then }) {
-    if (scope.aggregate) {
-        const state = unit.evolveAll(unit.initialState, given.map(toEvent));
-        const result = unit.decide(state, {
-            type: when.command,
-            data: when.data,
-        });
-        expect(result).toEqual(
-            then.rejection
-                ? { type: "rejection", invariant: then.rejection.invariant }
-                : then.events.map(toEvent),
-        );
+  if (scope.aggregate) {
+    const state = given.map(toEvent).reduce(unit.evolve, unit.initialState);
+    const result = unit.decide(state, {
+      type: when.command,
+      data: when.data,
+    });
+    expect(result).toEqual(
+      then.rejection
+        ? { ok: false, error: then.rejection.invariant }
+        : { ok: true, value: then.events.map(toEvent) },
+    );
+  } else {
+    const readModel = given
+      .map(toEvent)
+      .reduce(unit.project, unit.initialReadModel);
+    if ("readModel" in then) {
+      expect(readModel).toEqual(then.readModel);
     } else {
-        const readModel = unit.projectAll(
-            unit.initialReadModel,
-            given.map(toEvent),
-        );
-        if ("readModel" in then) {
-            expect(readModel).toEqual(then.readModel);
-        } else {
-            const query = unit.queries[when.query];
-            expect(query, `query ${when.query}`).toBeDefined();
-            expect(
-                query(readModel, {
-                    type: when.query,
-                    parameters: when.parameters ?? {},
-                }),
-            ).toEqual(then.result);
-        }
+      const query = unit.queries[when.query];
+      expect(query, `query ${when.query}`).toBeDefined();
+      expect(
+        query(readModel, {
+          type: when.query,
+          parameters: when.parameters ?? {},
+        }),
+      ).toEqual(then.result);
     }
+  }
 }
 ```

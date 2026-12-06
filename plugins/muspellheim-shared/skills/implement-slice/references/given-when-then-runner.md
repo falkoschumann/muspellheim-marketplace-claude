@@ -12,9 +12,9 @@ feature variant.
 
 ## Behavior
 
-- Find every `*.esdm.yaml` under `docs/domain/` (without `schemas/`), split
-  multi-document files and keep the documents with `kind: feature`. Use a YAML
-  parser that resolves anchors and aliases.
+- Find every `*.esdm.yaml` under `docs/domain/`, split multi-document files and
+  keep the documents with `kind: feature`. Use a YAML parser that resolves
+  anchors and aliases.
 - One test suite per feature, one test per scenario, named after their `name`.
 - Turn each `given` and `then` event into `{ type: event, data }` and the `when`
   into a command `{ type: command, data }` or a query
@@ -22,8 +22,7 @@ feature variant.
 - Dispatch on the key in `scope`:
   - **`aggregate`, `dynamicConsistencyBoundary`:** fold `given` with `evolve`
     from `initialState`, run `decide`. Expect `then.events` as the exact,
-    ordered list, or a `Rejection` whose invariant equals
-    `then.rejection.invariant`.
+    ordered list, or an invariant equals `then.rejection.invariant`.
   - **`readModel`:** fold `given` with `project` from `initialReadModel`. Expect
     `then.readModel` to equal the read model, or run the query and expect
     `then.result`.

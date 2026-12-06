@@ -27,22 +27,13 @@ or the change requests in `docs/changes/`. They are changed with the skills
 `domain-model`, `architecture-canvas`, `decision-record` and `change-request`,
 which need me.
 
-## Stop or Decide
-
-- **Stop** when the answer would belong in the model or the canvas: a missing
-  unit, command, event, invariant or scenario, a contradiction between the
-  sources, a core decision that gets in the way, or a scenario that cannot pass
-  as modeled. Also stop when a rule the UI needs is answered by no query.
-- **Decide yourself** what belongs in neither, like internal names, file
-  structure or styling, and list these decisions in the report.
-
 ## Slices
 
 A slice is the smallest unit that delivers value through all layers:
 
 - **View slice:** one query of a read model, with **all** projections of the
   read model, including those for events no command publishes yet. Provide test
-  data through the infrastructure. The UI part is the display.
+  data through the nullable infrastructure. The UI part is the display.
 - **Command slice:** one command of an aggregate or DCB, with its invariants,
   events, use case and storage adapter. It touches no read model; the UI part is
   the controls, and the result shows up through an existing view.
@@ -57,19 +48,33 @@ The first slice is the **walking skeleton**, a view slice that also sets up the
 project with the technologies of the canvas, the module structure and its
 enforcement, the test runner and the
 [Given-When-Then runner](references/given-when-then-runner.md) with every other
-scenario pending. It extends `make check` with type check and tests.
+scenario pending. It creates the `Makefile` if missing and makes `make check`
+run the type check and the tests.
+
+## Stop or Decide
+
+Before writing code, **stop** when one of these fails:
+
+- The slice names one command, query or reaction, and its unit has a feature
+  file.
+- The slice it builds on exists: the walking skeleton for every slice, the view
+  that shows the result of a command, the commands an automation sends.
+- The canvas decides the technologies, the module structure and the storage
+  mechanism the slice needs.
+- For a UI part, the backlog item, its change request or a specification linked
+  from the canvas says what the user sees and does.
+
+While implementing, **stop** when the answer would belong in the model or the
+canvas: a missing unit, command, event, invariant or scenario, a contradiction
+between the sources, a core decision that gets in the way, a scenario that
+cannot pass as modeled, or a rule the UI needs that no query answers.
+
+**Decide yourself** what belongs in neither, like internal names, file structure
+or styling, and list these decisions in the report.
 
 ## Workflow
 
-1. **Check readiness** before writing code, and stop when one fails:
-   - The slice names one command, query or reaction, and its unit has a feature
-     file.
-   - The slice it builds on exists: the walking skeleton for every slice, the
-     view that shows the result of a command, the commands an automation sends.
-   - The canvas decides the technologies, the module structure and the
-     persistence the slice needs.
-   - For a UI part, the backlog item, its change request or a specification
-     linked from the canvas says what the user sees and does.
+1. Check the readiness above.
 2. Read the matching language reference, like
    [TypeScript](references/typescript.md). Without one, use the idiomatic
    equivalents.
@@ -78,32 +83,25 @@ scenario pending. It extends `make check` with type check and tests.
    1. `domain`: see [Domain](references/domain.md).
    2. `application` and `infrastructure`: see
       [Application](references/application.md). Follow the existing code.
-   3. `ui`: use the skill `ui-guidelines` and turn each `Rejection` into a
-      message for the user.
+   3. `ui`: use the skill `ui-guidelines`. Translate the invariant name of each
+      `Rejection` into a message in the language of the user.
 4. Put a quality requirement of the canvas into the slice it concerns, like
    keyboard operation into the slice that adds the control, as an automated
    check where possible.
 5. Run `make check` and fix every finding.
-6. Finish with the skill `commit-changes`: on `main` it waits for my approval,
-   on any other branch it commits.
+6. Finish with the skill `commit-changes`.
 7. Write the [report](#report).
 
 ## Test-First
 
-Use the skill `test-guidelines`. In each layer:
-
-1. **Red:** write or enable one test and see it fail for the expected reason,
-   not because of a typo or a broken import.
-2. **Green:** write the simplest code that passes.
-3. **Refactor** while the tests stay green.
-
-The first failing test of each layer:
+Use the skill `test-guidelines`. In each layer, start with a test that fails for
+the expected reason, not because of a typo or a broken import:
 
 | Layer                | First failing test                                     |
 | -------------------- | ------------------------------------------------------ |
 | Walking skeleton     | `make check` fails because a runner or rule is missing |
 | Domain               | a pending Given-When-Then scenario switched to active  |
-| Application          | a use case test against its ports                      |
+| Application          | a use case test with nullable infrastructure           |
 | Infrastructure       | an adapter test against its port                       |
 | UI                   | a UI-level test of the slice                           |
 | Quality requirements | the automated check itself                             |
@@ -116,8 +114,8 @@ with red.
 - Name types, functions, modules and tests after the ubiquitous language,
   converted to the casing of the language (`add-todo` becomes `addTodo`). Never
   use a term listed under `avoid`.
-- Keep business logic in the domain. Everything the UI needs to decide comes
-  from a query.
+- A `Rejection` is a value, never an exception. Throw only for programming
+  errors and failures of the shell.
 - Follow the core decisions of the canvas literally.
 
 ## Report

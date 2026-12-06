@@ -13,7 +13,9 @@ current time, random values and generated identities in as data, which is why a
 command like `add-todo` carries the `todoId` in its data.
 
 Use one module per bounded context and inside it one module per consistency unit
-and read model, mirroring `docs/domain/<bounded-context>/`.
+and read model, mirroring `docs/domain/<bounded-context>/`. Policies and process
+managers span bounded contexts and live in an `integration` module, mirroring
+`docs/domain/integration/`.
 
 ## Types
 
@@ -40,11 +42,11 @@ GetSomethingQueryResult = { something: Something }
 
 ## Rejection
 
-A violated invariant results in a rejection that carries the invariant's name
-from the model. Return it as a value, like a result type, or throw it as an
-exception, whichever is idiomatic in the language; the language reference says
-which. The runner compares it with `then.rejection.invariant`, the user
-interface turns it into a message for the user.
+A violated invariant is a domain error, not an exception: return a `Rejection`
+as a value that carries the invariant's name from the model. A caller that gets
+a `Rejection` returns it unchanged. The runner compares it with
+`then.rejection.invariant`; the user interface translates the name into a
+message.
 
 ```plaintext
 Rejection = { invariant: InvariantName }
@@ -53,8 +55,9 @@ Rejection = { invariant: InvariantName }
 ## Value Object and Entity
 
 An invariant of a value object or entity needs only the data of the value
-itself. A constructor function verifies it and rejects when a invariant is
-violated.
+itself. A constructor function verifies it. The application layer uses these
+functions to parse the data of the UI, so commands and queries reach the domain
+valid.
 
 ```plaintext
 createSomething(data) → Something or Rejection

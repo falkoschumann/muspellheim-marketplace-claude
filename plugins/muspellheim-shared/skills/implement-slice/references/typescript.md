@@ -2,12 +2,12 @@
 
 - [Conventions](#conventions)
 - [Types](#types)
-- [Result](#result)
-- [Value Object](#value-object)
-- [Entity](#entity)
+- [Result and Rejection](#result-and-rejection)
+- [Value Object and Entity](#value-object-and-entity)
 - [Aggregate and DCB](#aggregate-and-dcb)
 - [Read Model and Query](#read-model-and-query)
 - [Process Manager](#process-manager)
+- [Application Layer](#application-layer)
 - [Given-When-Then Runner with Vitest](#given-when-then-runner-with-vitest)
 
 ## Conventions
@@ -16,134 +16,122 @@ Example directory structure:
 
 ```plaintext
 src/
-├── application/               # use cases, ports
-├── domain/                    # functional core, pure, no I/O
-│   ├── bounded-context/       # a bounded context per folder
-│   |   ├── aggregate.ts       # aggregate: commands, events, state, decide, evolve
-│   |   ├── dcb.ts             # DCB: commands, decide, evolve, consults
-│   |   ├── events.ts          # events without aggregate
-│   |   ├── read-model.ts      # read-model: queries, schema, projection
-│   |   ├── entities.ts        # all entities
-│   |   └── value-objects.ts   # all value objects
-|   └── process-manager.ts     # process manager: react, evolve
-├── infrastructure/            # adapters: Postgres, outbox, ACL
-├── ui/                        # GUI, HTTP, inbound events, DTO parser
-└── index.ts                   # composition root
+├── application/                 # use cases, ports, parsing of DTOs
+├── domain/                      # functional core, pure, no I/O
+│   ├── <bounded-context>/       # one folder per bounded context
+│   │   ├── <aggregate>.ts       # commands, events, state, decide, evolve
+│   │   ├── <dcb>.ts             # commands, decide, evolve, consults
+│   │   ├── <read-model>.ts      # queries, read model, project
+│   │   ├── events.ts            # events without aggregate
+│   │   ├── entities.ts          # all entities
+│   │   └── value-objects.ts     # all value objects
+│   └── integration/             # spanning the bounded contexts
+│       ├── <process-manager>.ts # state, evolve, react, isEnded
+│       └── <policy>.ts          # react
+├── infrastructure/              # nullable infrastructure wrappers
+├── ui/                          # user interface
+└── index.ts                     # composition root
 ```
 
 ## Types
 
-- `object` → `Readonly<{ … }>`
-- `array` → `readonly T[]`
+Besides `Readonly<{ … }>` for `object` and `readonly T[]` for `array`:
+
 - `oneOf` → union, mark the properties of the other alternatives as `?: never`
 - `allOf` → intersection
-- `enum` or `const` → union of literal types
-- `$ref` → the referenced type
 
-## Result
-
-Domain errors are return values, not exceptions.
+## Result and Rejection
 
 ```typescript
-export type Result<T, E = string> =
-  | { readonly ok: true; readonly value: T }
-  | { readonly ok: false; readonly error: E };
+export type Rejection = Readonly<{ invariant: string }>;
+
+export type Result<T> =
+  | Readonly<{ ok: true; value: T }>
+  | Readonly<{ ok: false; rejection: Rejection }>;
 
 export const Result = Object.freeze({
-  ok: <T>(value: T): Result<T, never> => ({ ok: true, value }),
-  error: <E>(error: E): Result<never, E> => ({ ok: false, error }),
+  ok: <T>(value: T): Result<T> => ({ ok: true, value }),
+  reject: <T = never>(invariant: string): Result<T> => ({
+    ok: false,
+    rejection: { invariant },
+  }),
 });
 ```
 
-## Value Object
+## Value Object and Entity
 
-Define a value object as branded type and create them via factory method and
-validate invariants.
+Define a value object as a branded type with a constructor function.
 
 ```typescript
-export type Cent = number & { readonly __brand: "Cent" };
+export type Amount = number & { readonly __brand: "Amount" };
 
-export function moneyFromCents(value: number): Result<Cent> {
+export function createAmount(value: number): Result<Amount> {
   return Number.isInteger(value) && value >= 0
-    ? Result.ok(value as Cent)
-    : Result.error("invalid-amount");
+    ? Result.ok(value as Amount)
+    : Result.reject("amount-is-not-negative");
 }
 ```
 
-## Entity
-
-Provide a factory method to create and validate invariants.
-
 ## Aggregate and DCB
 
-Define commands and events as typed objects. Use a factory method to parse a
-command and validate invariants of value objects and entities from a DTO.
-
 ```typescript
-type InvoiceCommand =
-  { type: "create-draft"; data: {} } | { type: "issue-invoice"; data: {} };
+export type InvoiceCommand =
+  | Readonly<{ type: "create-draft"; data: CreateDraftData }>
+  | Readonly<{ type: "issue-invoice"; data: IssueInvoiceData }>;
 
-function createDraft({ amount }: { amount: number }): InvoiceCommand {
-  return {
-    type: "create-draft",
-    data: { amount: moneyFromCents(amount) /* ... */ },
-  };
-}
+export type InvoiceEvent =
+  | Readonly<{ type: "draft-created"; data: DraftCreatedData }>
+  | Readonly<{ type: "invoice-issued"; data: InvoiceIssuedData }>;
 
-type InvoiceEvent =
-  { type: "draft-created"; data: {} } | { type: "invoice-issued"; data: {} };
+export const initialState: InvoiceState = {/* ... */};
 
-function decide(
-  state: InvoiceState | undefined,
+export function decide(
+  state: InvoiceState,
   command: InvoiceCommand,
-): Result<InvoiceEvent[]> {
+): Result<readonly InvoiceEvent[]> {
   switch (command.type) {
-    case "create-draft": {
-      // ... return Result.ok([events]) or Result.error("invariant-name")
-    }
+    case "create-draft":
+    // ... return Result.ok([events]) or Result.reject("invariant-name")
   }
 }
 
-function evolve(
-  state: InvoiceState | undefined,
-  event: InvoiceEvent,
-): InvoiceState {
+export function evolve(state: InvoiceState, event: InvoiceEvent): InvoiceState {
   switch (event.type) {
-    case "draft-created": {
-      // ... return new state
-    }
+    case "draft-created":
+    // ... return new state
   }
 }
 
 // DCB only
-function consults(command: Command): EventQuery {
+export function consults(command: InvoiceCommand): EventQuery {
   // ...
 }
 ```
 
 ## Read Model and Query
 
-Define queries as typed objects. Use a factory method to parse a query and
-validate invariants of value objects and entities from a DTO.
-
 ```typescript
-function project(
-  readModel: InvoiceReadModel | undefined,
+export type InvoiceQuery = Readonly<{
+  type: "get-invoice";
+  parameters: GetInvoiceParameters;
+}>;
+
+export const initialReadModel: InvoiceReadModel = {/* ... */};
+
+export function project(
+  readModel: InvoiceReadModel,
   event: InvoiceEvent,
 ): InvoiceReadModel {
   switch (event.type) {
-    case "draft-created": {
-      // ... return new read model
-    }
+    case "draft-created":
+    // ... return new read model
   }
 }
 
-type InvoiceQuery = { type: "get-invoice"; parameters: {} };
-
-function getInvoice(
+export function getInvoice(
   readModel: InvoiceReadModel,
   query: InvoiceQuery,
-): InvoiceQueryResult {
+): GetInvoiceResult {
   // ...
 }
 ```
@@ -169,6 +157,19 @@ function evolve(state: State, trigger: Trigger): State {
 
 function isEnded(state: State): boolean {
   // ...
+}
+```
+
+## Application Layer
+
+Parse a DTO with the constructor functions of the domain and pass a `Rejection`
+on unchanged:
+
+```typescript
+function parseCreateDraft(dto: { amount: number }): Result<InvoiceCommand> {
+  const amount = createAmount(dto.amount);
+  if (!amount.ok) return amount;
+  return Result.ok({ type: "create-draft", data: { amount: amount.value } });
 }
 ```
 
@@ -222,7 +223,7 @@ function run(scope, unit, { given = [], when, then }) {
     });
     expect(result).toEqual(
       then.rejection
-        ? { ok: false, error: then.rejection.invariant }
+        ? { ok: false, rejection: { invariant: then.rejection.invariant } }
         : { ok: true, value: then.events.map(toEvent) },
     );
   } else {

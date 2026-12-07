@@ -6,20 +6,21 @@ description:
   starting work on a backlog item, or when asked about the backlog.
 ---
 
-The backlog is the file `BACKLOG.md` in the project root. It contains a single
-GitHub Flavored Markdown task list.
-
-## Format
-
-```markdown
-- [ ] Open item
-- [x] Completed item
-```
+The backlog is the file `BACKLOG.md` in the project root. Its items form a
+single GitHub Flavored Markdown task list under `## Tasks`. Create a missing
+backlog from [assets/backlog-template.md](assets/backlog-template.md); the
+template defines the item format with a leading category.
 
 ## Changes
 
 - List order is priority: higher up means more important.
-- Keep each item short, like a title. When the reason for an item is not
+- Start each item with a category as the template describes, and reuse the
+  categories already in the backlog. Take domain topics from the bounded
+  contexts of the domain model. Use `Functionality` only when no domain topic
+  fits or for cross-cutting functions, like export or settings.
+- Write in the language of the existing project documentation, including
+  categories and the template's text.
+- Keep the description short, like a title. When the reason for an item is not
   obvious, or it needs scope, attachments or open questions, propose a change
   request with the skill `change-request` and link it from the item.
 - Mark completed items as `[x]` and leave them in place until I clean up the

@@ -133,3 +133,6 @@ End with this report, also when you stopped:
   that makes it. Leave unfinished work uncommitted.
 - **Canvas:** parts that are now outdated, like "planned" for something that
   exists now, as a proposal for the skill `architecture-canvas`.
+- **Next step:** the next slice, or `verify-system` when the item is complete.
+
+Then stop; do not start the next slice or another workflow skill.

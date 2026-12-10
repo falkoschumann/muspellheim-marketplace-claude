@@ -59,6 +59,20 @@ generated from [C4-PlantUML](https://github.com/plantuml-stdlib/C4-PlantUML):
    propose a short section that links to the canvas and asks agents to read it
    before structural changes and to update it when the architecture changes.
    Create or change `AGENTS.md` only after my confirmation.
+7. **Finish** with the skill `commit-changes` and the
+   [handover](#scope-and-handover).
+
+## Scope and Handover
+
+You change only `docs/README.md`, `docs/images/`, the ADRs in `docs/decisions/`
+with the skill `decision-record`, and the link in `AGENTS.md`. Everything else
+is read-only, above all the domain model and the code. When another artifact
+needs a change, list it in the handover with the skill that makes it, instead of
+making it.
+
+End with a handover: what changed, what stays open, the proposed changes to
+other artifacts, and the proposed next step. Then stop; do not start another
+workflow skill.
 
 ## Export HTML Presentations
 

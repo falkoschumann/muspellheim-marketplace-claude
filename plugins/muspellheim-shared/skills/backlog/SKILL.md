@@ -44,6 +44,10 @@ An item can span these steps, in this order:
 Before you start, propose which steps the item needs and why, and wait for my
 confirmation. Skip the steps whose sources are already up to date.
 
+Run one step at a time; each slice is a step of its own. After each step, stop:
+summarize the result, propose the next step and wait for my go, even when I
+confirmed the whole plan before.
+
 An item that changes no behavior, like a refactoring, a dependency update or a
 build change, needs none of these steps. Propose the approach briefly, keep the
 tests green and finish with `commit-changes`. When it changes the module

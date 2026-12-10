@@ -45,6 +45,7 @@ Workflow for a backlog item, as far as the item needs it:
 3. `implement-slice`: Implement the model slice by slice
 4. `verify-system`: Verify optionally, typically before a release
 
+Claude stops after each step, and each step changes only its own artifacts.
 Items without behavior change, like refactorings, skip these steps.
 
 Hooks:

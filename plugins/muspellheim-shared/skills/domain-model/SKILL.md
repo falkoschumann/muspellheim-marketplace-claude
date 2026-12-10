@@ -43,9 +43,22 @@ not exist.
    every finding. A warning may remain only when it points to a part of a later
    increment, like an event whose read model is still missing; tell me which.
    Show me `esdm view` for the changed part.
-5. **Keep the canvas in sync.** When the core functions or the vocabulary of
-   `docs/README.md` change, propose the update with the skill
+5. **Note canvas changes.** When the core functions or the vocabulary of
+   `docs/README.md` change, list the update in the handover for the skill
    `architecture-canvas`.
+6. **Finish** with the skill `commit-changes` and the
+   [handover](#scope-and-handover).
+
+## Scope and Handover
+
+You change only `docs/domain/`, and `schemas/` only through the `esdm` CLI.
+Everything else is read-only, above all the canvas and the code. When another
+artifact needs a change, list it in the handover with the skill that makes it,
+instead of making it.
+
+End with a handover: what changed, the open questions, the proposed changes to
+other artifacts, and the proposed next step, usually the first slice for the
+skill `implement-slice`. Then stop; do not start another workflow skill.
 
 ## Interview
 

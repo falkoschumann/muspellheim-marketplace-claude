@@ -121,7 +121,7 @@ judgment that tools cannot provide. It does not replace a missing check.
 8. **Answer** with the path of the report, the overall verdict, the number of
    findings per severity, the most important findings and the next steps, so I
    can decide which ones to tackle and which ones to record as backlog items
-   with the skill `backlog`.
+   with the skill `backlog`. Then stop; do not start another workflow skill.
 
 ## UI/UX Phase
 

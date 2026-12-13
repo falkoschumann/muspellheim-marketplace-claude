@@ -28,6 +28,17 @@ practices from [Agent Skills](https://agentskills.io):
 - `description`: max 1024 characters
 - Body: max 500 lines
 
+Skill directory:
+
+```plaintext
+skill-name/
+├── SKILL.md          # Required: metadata + instructions
+├── scripts/          # Optional: executable code
+├── references/       # Optional: documentation
+├── assets/           # Optional: templates, resources
+└── ...               # Any additional files or directories
+```
+
 ### Guidelines
 
 - `name`: Name a skill after the artifact it maintains, like `changelog`, or

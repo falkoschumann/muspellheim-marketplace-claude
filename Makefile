@@ -12,4 +12,11 @@ fix:
 	prettier --write .
 
 release: check
-	claude plugin tag plugins/muspellheim-shared
+	@for plugin in plugins/*/; do \
+		tag=$$(jq -er '"\(.name)--v\(.version)"' "$$plugin/.claude-plugin/plugin.json") || exit 1; \
+		if git rev-parse -q --verify "refs/tags/$$tag" >/dev/null; then \
+			echo "Skip $$tag, already tagged"; \
+		else \
+			claude plugin tag "$$plugin" || exit 1; \
+		fi; \
+	done

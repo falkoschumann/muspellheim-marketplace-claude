@@ -1,5 +1,5 @@
 # Schema is managed by esdm and must not be changed.
-/schemas/
+docs/domain/schemas/
 
 # Corrupt files for testing purposes
 corrupt.*

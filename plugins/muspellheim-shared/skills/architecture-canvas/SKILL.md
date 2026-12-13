@@ -3,9 +3,10 @@ name: architecture-canvas
 description:
   Create or update an Architecture Communication Canvas (ACC) in docs/README.md,
   the compact one-page architecture documentation by arc42. Use when asked to
-  create, fill, update or review an architecture canvas or ACC, or to document
-  the architecture of a system briefly. Use also when asked to export an HTML
-  presentation of the ACC.
+  create, fill, update or review an architecture canvas or ACC, to document the
+  architecture of a system briefly, or to export the ACC as an HTML
+  presentation. Not for justifying single architecture decisions, which are
+  ADRs.
 ---
 
 Document the architecture of a system on one page with the
@@ -61,7 +62,6 @@ shows. Keep the comment, it tells readers where to change the diagram.
 
 ## Checklist
 
-- The file `docs/README.md` exists and is an ACC.
 - There are no blockquotes left in the canvas.
 - Each section is short: not more than 5 to 9 bullet points or sentences.
 - The diagram images are up to date with the PlantUML sources.

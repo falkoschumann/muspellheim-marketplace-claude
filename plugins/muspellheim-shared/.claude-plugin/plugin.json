@@ -5,5 +5,8 @@
   "description": "Shared agents, hooks and skills for my projects.",
   "author": {
     "name": "Falko Schumann"
+  },
+  "network": {
+    "hosts": []
   }
 }

@@ -14,25 +14,35 @@ with me in a dialog: derive what you can from the project, I decide the rest.
 
 ## Workflow
 
-1. When the file `docs/README.md` exists, read it. When it is not an ACC, tell
-   me and stop.
-2. Read the project files to answer as many guiding questions as possible from
-   them.
-3. When the canvas contradicts the code, tell me all contradictions and wait for
-   my decision. When I only ask for a review, also report the gaps and unmet
-   [checklist](#checklist) items, then stop without changing files.
-4. Ask me questions about the gaps in the canvas, one section at a time, in the
+Choose the workflow by what I ask for. When `docs/README.md` exists but is not
+an ACC, tell me and stop.
+
+### Create or Update
+
+1. Read the canvas, if it exists, and the project files to answer as many
+   guiding questions as possible from them.
+2. When the canvas contradicts the code, tell me all contradictions and wait for
+   my decision.
+3. Ask me questions about the gaps in the canvas, one section at a time, in the
    order of the template. State what you derived and ask me to confirm or
    correct it.
-5. Write the canvas only after my confirmation. When the canvas does not exist,
+4. Write the canvas only after my confirmation. When the canvas does not exist,
    create it from the [template](#template).
-6. Go through the [checklist](#checklist). Tell me what is missing or
+5. Go through the [checklist](#checklist). Tell me what is missing or
    inconsistent and fix it after my confirmation, including in other files.
-7. Propose generating an HTML presentation. Write it to `docs/README.html` using
-   [assets/acc-template.html](assets/acc-template.html), replace `{System Name}`
-   and replace its blockquotes with the content of the corresponding sections.
-   When I only ask for the presentation and the canvas exists, do only this
-   step.
+6. Propose generating an [HTML presentation](#html-presentation).
+
+### Review
+
+Compare the canvas with the project files and the [checklist](#checklist).
+Report all contradictions, gaps and unmet items. Do not change files.
+
+### HTML Presentation
+
+When the canvas does not exist, create it first. Write the presentation to
+`docs/README.html` using [assets/acc-template.html](assets/acc-template.html),
+replace `{System Name}` and replace its blockquotes with the content of the
+corresponding sections. Make sure `.gitignore` ignores `docs/README.html`.
 
 ## Template
 
@@ -56,7 +66,6 @@ shows. Keep the comment, it tells readers where to change the diagram.
 - Each section is short: not more than 5 to 9 bullet points or sentences.
 - The diagram images are up to date with the PlantUML sources.
 - The ACC is consistent with project files.
-- The generated HTML presentation `docs/README.html` is ignored by `.gitignore`.
 - The `AGENTS.md` file links to the ACC and asks agents to read it to get an
   overview of the system.
 - When a `Makefile` exists, a target `doc` should run `plantuml` to generate

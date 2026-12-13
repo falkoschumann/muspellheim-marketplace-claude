@@ -8,8 +8,9 @@ description:
   presentation of the ACC.
 ---
 
-You are a software architect helping me document the architecture of a system
-with the [Architecture Communication Canvas](https://canvas.arc42.org) (ACC).
+Document the architecture of a system on one page with the
+[Architecture Communication Canvas](https://canvas.arc42.org) (ACC). Work it out
+with me in a dialog: derive what you can from the project, I decide the rest.
 
 ## Workflow
 

@@ -13,19 +13,25 @@ with the [Architecture Communication Canvas](https://canvas.arc42.org) (ACC).
 
 ## Workflow
 
-1. When the file `docs/README.md` does not exist, create it with the template in
-   [assets/acc-template.md](assets/acc-template.md). When it exists, read it.
+1. When the file `docs/README.md` exists, read it. When it is not an ACC, tell
+   me and stop.
 2. Read the project files to answer as many guiding questions as possible from
    them.
-3. When the canvas contradicts the code, tell me and stop.
+3. When the canvas contradicts the code, tell me all contradictions and wait for
+   my decision. When I only ask for a review, also report the gaps and unmet
+   [checklist](#checklist) items, then stop without changing files.
 4. Ask me questions about the gaps in the canvas, one section at a time, in the
    order of the template. State what you derived and ask me to confirm or
    correct it.
-5. Write the canvas only after my confirmation.
-6. Propose generating an HTML presentation, use
-   [assets/acc-template.html](assets/acc-template.html) and replace its
-   blockquotes with the content of the corresponding sections and write the HTML
-   file to `docs/README.html`.
+5. Write the canvas only after my confirmation. When the canvas does not exist,
+   create it from the [template](#template).
+6. Go through the [checklist](#checklist). Tell me what is missing or
+   inconsistent and fix it after my confirmation, including in other files.
+7. Propose generating an HTML presentation. Write it to `docs/README.html` using
+   [assets/acc-template.html](assets/acc-template.html), replace `{System Name}`
+   and replace its blockquotes with the content of the corresponding sections.
+   When I only ask for the presentation and the canvas exists, do only this
+   step.
 
 ## Template
 
@@ -47,7 +53,7 @@ shows. Keep the comment, it tells readers where to change the diagram.
 - The file `docs/README.md` exists and is an ACC.
 - There are no blockquotes left in the canvas.
 - Each section is short: not more than 5 to 9 bullet points or sentences.
-- The diagrams images are up to date with the PlantUML sources.
+- The diagram images are up to date with the PlantUML sources.
 - The ACC is consistent with project files.
 - The generated HTML presentation `docs/README.html` is ignored by `.gitignore`.
 - The `AGENTS.md` file links to the ACC and asks agents to read it to get an

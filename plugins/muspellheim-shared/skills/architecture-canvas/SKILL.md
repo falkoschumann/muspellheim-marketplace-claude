@@ -55,6 +55,9 @@ for, in the format it names.** Keep everything outside the blockquotes.
 When updating an existing canvas, check the sections against the blockquotes of
 the template again.
 
+List core decisions without justifying them. Link an ADR where one exists, but
+do not report a missing one as a gap.
+
 Use [C4-PlantUML](https://github.com/plantuml-stdlib/C4-PlantUML) to create the
 diagrams in "Business Context" and "Components / Modules". Render them to PNG
 and embed the PNG in the canvas below the image source comment, as the template

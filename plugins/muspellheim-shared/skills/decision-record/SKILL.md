@@ -10,16 +10,20 @@ description:
 
 An Architecture Decision Record (ADR) justifies one architecture decision. ADRs
 follow [MADR](https://adr.github.io/madr/) and live in `docs/decisions/`, one
-file per decision. The canvas lists the core decisions briefly and links their
-ADRs; it is maintained with the skill `architecture-canvas`.
+file per decision. The canvas lists the core decisions briefly and links an ADR
+where one exists; it is maintained with the skill `architecture-canvas`.
 
 ## When to Write an ADR
 
-Write an ADR for a decision that is hard to reverse, had real alternatives, or
-that a newcomer would question, like a technology, a module boundary, a
-persistence strategy or a deliberate trade-off between quality requirements.
-Skip decisions that follow directly from the canvas, a convention or the only
-reasonable option.
+Write an ADR only when both apply:
+
+- **Significant:** The decision shapes the structure or a quality requirement of
+  the system, and changing it would affect several modules.
+- **Questionable:** It had a serious alternative, and without the reason someone
+  would reopen it later.
+
+Being a core decision in the canvas is not enough. Skip decisions that follow
+directly from the canvas, a convention or the only reasonable option.
 
 ## Template
 

@@ -1,0 +1,66 @@
+---
+name: implement-system
+description:
+  Implements the system described by the Architecture Communication Canvas in
+  `docs/README.md` and the ESDM domain model in `docs/domain/`, test-driven and
+  slice by slice. Use for any change to the code, e.g. to implement, continue,
+  extend, fix or refactor the system, to add a slice for a command or query, or
+  to bring code in line with canvas and model.
+---
+
+# Implement System
+
+Implement the system with me test-driven, one vertical slice at a time. The
+[ACC](https://canvas.arc42.org) in `docs/README.md` defines how to build it, the
+[ESDM](https://www.esdm.io) model in `docs/domain/` defines what to build.
+
+## Workflow
+
+When the model or the canvas turns out to be incomplete or wrong, stop and
+propose a change. Update the model with the `domain-model` skill and the canvas
+with the `architecture-canvas` skill, only after my confirmation.
+
+For a fix, start with a failing test. For a refactoring, keep all tests green.
+Skip step 6 in both cases and step 7 for a refactoring.
+
+1. Read the canvas and the domain model including the Given-When-Then scenarios
+   (`*.feature.esdm.yaml`). If there are no scenarios, suggest creating some
+   with the domain-model skill and wait for my decision.
+2. Check if the tools needed to build, test and run the system are installed.
+   The canvas names them. If one of them is missing, suggest installing it and
+   stop.
+3. Read the matching language reference, like
+   [TypeScript](references/typescript.md). Without one, use the idiomatic
+   equivalents. If the canvas contradicts, prefer the canvas.
+4. Read the existing code, if any. When code, canvas or model contradict each
+   other, tell me all contradictions and wait for my decision. When existing
+   code deviates from the language reference, keep its patterns and tell me.
+5. If there is no code yet, propose a walking skeleton as the canvas describes
+   it, with one passing test. Before you create any files, ask me to confirm.
+6. Propose the slices that are still open, in a sensible order. A slice is one
+   command, one query, one process manager, one policy or one event handler of
+   the model with its scenarios, cut through all components involved of the
+   canvas. Without scenarios, derive the tests from the rules in the model. Ask
+   me to confirm the order.
+7. Implement one slice in Red-Green-Refactor cycles:
+   1. Write one failing test, derived from the next Given-When-Then scenario.
+      Run it and see it fail for the right reason.
+   2. Write the minimal code to make it pass. Run all tests.
+   3. Refactor code and tests while all tests stay green.
+   4. Repeat until all scenarios of the slice pass and the slice works through
+      all components involved.
+8. When the slice is done, verify it against the [checklist](#checklist), show
+   me a short summary and propose a commit. Continue with the next slice only
+   after my confirmation.
+9. When all slices are done, recommend a review with the `system-review` skill.
+   Do not start it yourself and do not offer it after single slices.
+
+## Checklist
+
+- [ ] Every Given-When-Then scenario of the slice has exactly one test, named
+      after the scenario.
+- [ ] All tests and checks pass.
+- [ ] Code uses the ubiquitous language and the names from the model.
+- [ ] Code follows the canvas: quality requirements, core decisions, components
+      and technologies.
+- [ ] Canvas and model are consistent with the code.

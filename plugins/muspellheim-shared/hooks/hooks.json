@@ -5,10 +5,10 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/make-check.sh",
+            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/check.sh",
             "args": [],
-            "timeout": 300,
-            "statusMessage": "Hook make-check.sh: Verifying changes…"
+            "timeout": 120,
+            "statusMessage": "Running make check…"
           }
         ]
       }

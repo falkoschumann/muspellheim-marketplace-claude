@@ -4,6 +4,18 @@
 - 🟦 Solution: How is it done? How does it work?
 - 🟥 What are known problems and risks?
 
+Contents:
+
+- [🟩 Value Proposition](#-value-proposition)
+- [🟩 Key Stakeholder](#-key-stakeholder)
+- [🟩 Core Functions](#-core-functions)
+- [🟩 Quality Requirements](#-quality-requirements)
+- [🟩 Business Context](#-business-context)
+- [🟦 Core Decisions - Good or Bad](#-core-decisions---good-or-bad)
+- [🟦 Components / Modules](#-components--modules)
+- [🟦 Technologies](#-technologies)
+- [🟥 Risks and Missing Information](#-risks-and-missing-information)
+
 ## 🟩 Value Proposition
 
 > Answer at least one of the following questions:
@@ -67,7 +79,7 @@
 >
 > ```plantuml
 > @startuml business-context
-> !include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+> !include <C4/C4_Context>
 >
 > LAYOUT_LANDSCAPE()
 > title "System Context diagram for Example"
@@ -110,7 +122,7 @@
 >
 > ```plantuml
 > @startuml components
-> !include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+> !include <C4/C4_Container>
 >
 > LAYOUT_LANDSCAPE()
 > title "Container diagram for Example"
@@ -172,4 +184,4 @@
 
 Software Architecture Canvas, © 2023 by Gernot Starke, Patrick Roos and arc42
 Contributors is licensed under Attribution-ShareAlike 4.0 International.
-https://canvas.arc42.org
+[https://canvas.arc42.org](https://canvas.arc42.org)

@@ -1,38 +1,38 @@
 ---
-status: proposed
-date: YYYY-MM-DD
+status: { proposed | rejected | accepted | superseded by CR-0123 }
+date: { YYYY-MM-DD when the status was last changed }
 ---
 
-# {Title}
+# {short title, representative of the wanted change}
 
-## Problem
+## Problem and Goal
 
-> Who cannot do what today, and why does it matter?
->
-> **Format:** 2 to 4 sentences, with attachments like screenshots when they help
-
-## Goal
-
-> What should users be able to do after the change?
->
-> **Format:** 1 to 3 sentences
+{Describe in two to four sentences who cannot do what today, why it matters, and
+what should be possible after the change. Embed attachments when they help,
+e.g., ![Current list](current-list.png).}
 
 ## Scope
 
-> What belongs to the change, and what explicitly does not?
->
-> **Format:** two unordered lists, "Included" and "Not included", in the words
-> of users
+- Included: {what belongs to the change}
+- Not included: {what explicitly does not belong to it}
+- … <!-- numbers of entries can vary -->
+
+<!-- This is an optional element. Feel free to remove. -->
+
+## Solution Idea
+
+{Outline a possible solution in a few sentences, e.g., with a mockup or sketch.
+It is a starting point, not a specification.}
+
+<!-- This is an optional element. Remove it once the change is decided. -->
 
 ## Open Questions
 
-> What is still unclear, and who can answer it?
->
-> **Format:** unordered list; remove the section once the CR is decided
+- {what is still unclear, and who can answer it}
+- … <!-- numbers of questions can vary -->
+
+<!-- Add this element only once the change is decided. -->
 
 ## Decision
 
-> Was the change accepted or rejected, and why?
->
-> **Format:** `Accepted, because {reason}.` or `Rejected, because {reason}.`;
-> leave the blockquote while the CR is proposed
+{Accepted | Rejected}, because {justification}.

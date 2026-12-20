@@ -1,23 +1,29 @@
 ---
 name: changelog
 description:
-  Add entries for changes noticeable to users to CHANGELOG.md under
-  [Unreleased], following Keep a Changelog. Use whenever a feature, fix or other
-  change with an effect for users is made, proposed for a commit or finished, or
-  when asked to update the changelog. Not for releasing a version.
+  Adds entries for changes noticeable to users to CHANGELOG.md under Unreleased,
+  following Keep a Changelog. Use whenever a feature, fix or other change with
+  an effect for users is made, proposed for a commit or finished, or when asked
+  to update the changelog. Not for releasing a version.
 ---
+
+# Changelog
 
 The changelog is the file `CHANGELOG.md` in the project root. It follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
 [Semantic Versioning](https://semver.org/). Create the file with this format if
 it does not exist.
 
-## Format
+## Example
 
 ```markdown
 # Changelog
 
 All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
@@ -30,9 +36,12 @@ All notable changes to this project will be documented in this file.
 ### Fixed
 
 - Bug users noticed.
+
+[unreleased]: https://github.com/falkoschumann/example/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/falkoschumann/example/releases/tag/v1.0.0
 ```
 
-## Entries
+## Conventions
 
 - Write for the users of the project: describe noticeable changes and their
   effect, not commits or implementation details.
@@ -41,9 +50,11 @@ All notable changes to this project will be documented in this file.
   `Removed`, `Fixed` and `Security`, in this order. Omit empty categories.
 - Derive entries from the commit types: `feat` becomes `Added` or `Changed`,
   `fix` becomes `Fixed`. Changes without effect for users, like `refactor`,
-  `style`, `test`, `ci`, `chore` and `ai`, get no entry.
+  `build`, `ci`, and others, get no entry. Use the commit type as a hint; the
+  effect for users decides.
 - Start an entry for a breaking change with `⚠️ **BREAKING:**` and list it first
   in its category.
+- When a change alters or fixes something unreleased, update its existing entry
+  if needed instead of adding a new one.
 - Do not change entries of released versions.
-- Do not release a version. That is done only on request with the skill
-  `release-version`.
+- Only I start a release, with the skill `release-version`.

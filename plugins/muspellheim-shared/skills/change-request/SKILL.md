@@ -1,67 +1,54 @@
 ---
 name: change-request
 description:
-  Write change requests in docs/changes/ that record the business decision on a
-  larger change, why and when it was wanted, and whether it was accepted or
-  rejected. Use when the reason for a backlog item is not obvious or its
-  decision not trivial, or when asked to record or look up why a feature was
-  wanted or rejected. Not for technical decisions or for specifying behavior.
+  Writes change requests (CRs) in docs/changes/ with the reason, scope, solution
+  idea and attachments of a larger change, and supersedes outdated ones. Use
+  when a task is too large for a backlog item, or when asked to record or look
+  up why a change was wanted, accepted or rejected. Not for specifying behavior
+  or for architecture decisions.
 ---
 
-A change request (CR) is the business counterpart of an Architecture Decision
-Record: it records why a larger change was wanted, when, and why it was accepted
-or rejected. It stays after the change is done or the backlog item is deleted.
+# Change Request
 
-A CR is not a specification. What the system does is decided by the domain model
-in `docs/domain/` and the canvas in `docs/README.md`; technical decisions are
-ADRs written with the skill `decision-record`. Write the CR in the words of
-users and the domain, without commands, events, scenarios or technologies.
+The backlog says what is to be done, a change request (CR) says why and roughly
+how. CRs live in `docs/changes/`, one folder per change.
 
-## When to Write a CR
+## When to Write
 
-Write a CR for a change whose reason is not obvious or whose decision is not
-trivial: when it is unclear whether or in which scope it is wanted, when it
-changes how users work, or when it is rejected. Skip changes whose reason is
-evident from the backlog item itself.
+Propose a CR when a task does not fit into a short backlog item, because its
+reason, scope or solution needs explanation or attachments. When in doubt, a
+backlog item is enough.
 
-## Template
+A CR is not a specification: behavior belongs in the domain model, costly
+technical decisions in an ADR with the skill `architecture-decision-record`.
 
-Build a new CR from [assets/change-template.md](assets/change-template.md).
-**Replace each blockquote with the content it asks for.** Keep everything
-outside the blockquotes. The finished CR contains no blockquotes from the
-template.
+## Workflow
 
-## Files
+1. Check `docs/changes/` for a CR on the same topic.
+2. Gather problem, goal, scope and solution idea from the conversation, the
+   backlog and my attachments. Ask me for what is missing, especially the
+   reason, instead of guessing.
+3. Propose the CR based on the [template](assets/change-template.md). Write it
+   only after my confirmation, with the status `proposed`, and link it from its
+   backlog item with the skill `backlog`. My confirmation of the text does not
+   accept the change.
+4. Set the status to `accepted` or `rejected` only when I tell you the decision,
+   at once if it is already made, and record the reason.
+5. When the CR is accepted, propose backlog items that each bring a benefit to
+   users on their own. With the skill `backlog`, replace the original item with
+   them in its place, each linking the CR. When it is rejected, remove the item.
 
-- Each CR is a folder `docs/changes/NNNN-title-with-dashes/`: the next free
-  four-digit number, then the title in lowercase with dashes, like
-  `0007-archive-todos/`. The CR itself is the `README.md` in the folder.
-- Put attachments like screenshots, mockups or documents into the same folder
-  with descriptive names, and embed or link them relatively, like
-  `![Current list](current-list.png)`. Link documents that live elsewhere
-  instead of copying them.
-- Link the CR from its backlog item, like
-  `- [ ] Archive todos ([CR 0007](docs/changes/0007-archive-todos/))`.
-- Write in the language of the existing project documentation.
+## Conventions
 
-## Status
-
-- `proposed` while the change is open, `accepted` once I decide to do it,
-  `rejected` when I decide against it, with the reason under "Decision".
-- Do not rewrite an accepted or rejected CR, except for typos and links. When
-  the wish changes, write a new CR and set the status of the old one to
-  `superseded by NNNN`, linked to the new one.
-- Set `date` to the day of the last status change. Whether and when the change
-  was implemented is told by the changelog and Git, not by the CR.
-
-## Procedure
-
-1. Check `docs/changes/` for a CR on the same topic. Supersede it instead of
-   writing a second one.
-2. Gather problem, goal and scope from the conversation, the backlog item and
-   attachments I provide. Ask me for what is missing instead of guessing,
-   especially the reason.
-3. Propose the CR with status `proposed`. Write it only after my confirmation,
-   and link it from the backlog item with the skill `backlog`.
-4. When I decide, set the status and fill in "Decision". Remove "Open Questions"
-   then; record what stays unclear in "Decision".
+- Name the folder `NNNN-title-with-dashes/` with the next free number, like
+  `0007-archive-todos/`. The CR is its `README.md`.
+- Put attachments like screenshots next to it, with descriptive names and
+  relative links.
+- Write in the language of the project documentation. Keep the headings of the
+  template.
+- Replace all placeholders in braces and remove the comments of the template.
+- Revise a CR freely while it is `proposed`. After that, change only its status,
+  typos and links. Keep rejected CRs.
+- When an accepted change is revised, write a new CR. Once it is accepted, set
+  the status of the old one to `superseded by CR-NNNN`.
+- Set `date` to the day of the last status change.

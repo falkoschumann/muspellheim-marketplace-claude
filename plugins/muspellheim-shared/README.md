@@ -42,50 +42,39 @@ Workflow for a backlog item, as far as the item needs it:
 
 1. `architecture-canvas`: Change the architecture, rare after the first release
 2. `domain-model`: Model new or changed behavior
-3. `implement-slice`: Implement the model slice by slice
-4. `verify-system`: Verify optionally, typically before a release
+3. `implement-system`: Implement the model slice by slice, test-driven
+4. `system-review`: Review optionally, typically when all slices are done
 
 Claude stops after each step, and each step changes only its own artifacts.
-Items without behavior change, like refactorings, skip these steps.
+Items without behavior change, like refactorings, skip steps 1 and 2.
 
 Hooks:
 
-- Verify results by running `make check` when a task is finished
+- Run `make check` when Claude finishes a task and let Claude fix failures
 
 Skills, used by Claude when they fit or invoked with
 `/muspellheim-shared:<name>`:
 
-- `backlog`: Manage the prioritized task list in `BACKLOG.md` and propose the
-  workflow steps an item needs
+- `backlog`: Maintain the prioritized task list in `BACKLOG.md`
 - `change-request`: Record why a larger change was wanted, accepted or rejected
   in `docs/changes/`
 - `architecture-canvas`: Document the architecture with the
   [Architecture Communication Canvas](https://canvas.arc42.org) in
-  `docs/README.md`
-- `decision-record`: Justify architecture decisions with
-  [MADR](https://adr.github.io/madr/) in `docs/decisions/`
+  `docs/README.md` and render it as HTML presentation
+- `architecture-decision-record`: Justify architecture decisions that are costly
+  to reverse with [MADR](https://adr.github.io/madr/) in `docs/decisions/`
 - `domain-model`: Model the domain with [ESDM](https://www.esdm.io) in
   `docs/domain/`
-- `implement-slice`: Implement the application slice by slice, test-first
-- `verify-system`: Verify the implementation against the canvas and the domain
-  model in a subagent and write a report to `docs/review/`
-- `review-ux`: Review usability as a CPUX-F expert against ISO 9241-110 in a
-  subagent and write a report to `docs/review/`
+- `implement-system`: Implement canvas and domain model test-driven, slice by
+  slice
+- `system-review`: Review in a subagent whether canvas, domain model and code
+  fit together, including a UX review
+- `ux-review`: Review the running UI against ISO 9241-110 and WCAG 2.2 with the
+  domain stories as script
 - `changelog`: Add entries for changes noticeable to users to `CHANGELOG.md`
 - `commit-changes`: Commit with a Conventional Commits message, on `main` only
   after approval
 
-Agents, used by Claude when you ask for them:
-
-- `slice-implementer`: Implement one slice with `implement-slice` in an isolated
-  git worktree and commit it on the worktree's branch for you to merge
-
 Skills invoked only by you:
 
 - `release-version`: Release a version in `CHANGELOG.md`
-
-Guidelines, used by Claude in the background:
-
-- `architecture-guidelines`: Functional core, imperative shell architecture
-- `test-guidelines`: Conventions for automated tests
-- `ui-guidelines`: Minimum usability requirements for user interfaces

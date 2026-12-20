@@ -1,10 +1,14 @@
 ---
 name: release-version
 description:
-  Release a new version in CHANGELOG.md from the entries under [Unreleased] and
-  propose the version number following Semantic Versioning.
+  Releases a new version in CHANGELOG.md from the entries under [Unreleased],
+  proposes the version number following Semantic Versioning, removes completed
+  tasks from BACKLOG.md and tags the release. Use only when I ask to release a
+  version. Not for adding changelog entries.
 disable-model-invocation: true
 ---
+
+# Release Version
 
 Release the entries under `## [Unreleased]` in `CHANGELOG.md` as a new version.
 The file follows the format of the skill `changelog`.
@@ -21,3 +25,12 @@ The file follows the format of the skill `changelog`.
 3. Rename `## [Unreleased]` to `## [x.y.z] - YYYY-MM-DD` with today's date and
    add a new, empty `## [Unreleased]` above it.
 4. Update the comparison links at the end of the file if they exist.
+5. Remove completed tasks (`[x]`) from `BACKLOG.md` if it exists.
+6. When the full build like `make` is successful, commit and create a tag
+   `vx.y.z`.
+
+## Conventions
+
+- Below 1.0.0, breaking changes and `Removed` entries bump only the minor
+  version.
+- Propose `0.1.0` as the first version.

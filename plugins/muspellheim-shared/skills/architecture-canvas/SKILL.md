@@ -1,75 +1,63 @@
 ---
 name: architecture-canvas
 description:
-  Create or update an Architecture Communication Canvas (ACC) in docs/README.md,
-  the compact one-page architecture documentation by arc42. Use when asked to
-  create, fill, update or review an architecture canvas or ACC, to document the
-  architecture of a system briefly, or to export the ACC as an HTML
-  presentation. Not for justifying single architecture decisions, which are
-  ADRs.
+  Creates an Architecture Communication Canvas (ACC) in docs/README.md, the
+  compact architecture documentation by arc42 as architecture overview. Use to
+  create or update the canvas including C4 diagrams, to document the
+  architecture briefly or review the architecture. Use also to create an HTML
+  presentation of the canvas.
 ---
 
-Document the architecture of a system on one page with the
-[Architecture Communication Canvas](https://canvas.arc42.org) (ACC). Work it out
+# Architecture Canvas
+
+Document or review the architecture of a system with an
+[ACC](https://canvas.arc42.org) (Architecture Communication Canvas). Work it out
 with me in a dialog: derive what you can from the project, I decide the rest.
 
 ## Workflow
 
-Choose the workflow by what I ask for. When `docs/README.md` exists but is not
-an ACC, tell me and stop.
+The Architecture Communication Canvas is stored as `docs/README.md`.
 
-### Create or Update
-
-1. Read the canvas, if it exists, and the project files to answer as many
-   guiding questions as possible from them.
-2. When the canvas contradicts the code, tell me all contradictions and wait for
+1. Check with `plantuml --version` if the CLI is installed. If the CLI is not
+   installed, suggest installing it. Without it, continue, but skip rendering
+   the diagrams and tell me.
+2. Read the [template](assets/acc-template.md). The template contains
+   instructions as blockquotes.
+3. Read existing canvas, if any.
+4. Read the project files to answer as many guiding questions as possible from
+   them.
+5. When the canvas contradicts the code, tell me all contradictions and wait for
    my decision.
-3. Ask me questions about the gaps in the canvas, one section at a time, in the
+6. Ask me questions about the gaps in the canvas, one section at a time, in the
    order of the template. State what you derived and ask me to confirm or
    correct it.
-4. Write the canvas only after my confirmation. When the canvas does not exist,
-   create it from the [template](#template).
-5. Go through the [checklist](#checklist). Tell me what is missing or
-   inconsistent and fix it after my confirmation, including in other files.
-6. Propose generating an [HTML presentation](#html-presentation).
-
-### Review
-
-Compare the canvas with the project files and the [checklist](#checklist).
-Report all contradictions, gaps and unmet items. Do not change files.
-
-### HTML Presentation
-
-When the canvas does not exist, create it first. Write the presentation to
-`docs/README.html` using [assets/acc-template.html](assets/acc-template.html),
-replace `{System Name}` and replace its blockquotes with the content of the
-corresponding sections. Make sure `.gitignore` ignores `docs/README.html`.
-
-## Template
-
-Build a new canvas from [assets/acc-template.md](assets/acc-template.md).
-Replace `{System Name}` with the name of the system. Each section contains its
-instructions as a blockquote. **Replace each blockquote with the content it asks
-for, in the format it names.** Keep everything outside the blockquotes.
-
-When updating an existing canvas, check the sections against the blockquotes of
-the template again.
-
-List core decisions without justifying them. Link an ADR where one exists, but
-do not report a missing one as a gap.
-
-Use [C4-PlantUML](https://github.com/plantuml-stdlib/C4-PlantUML) to create the
-diagrams in "Business Context" and "Components / Modules". Render them to PNG
-and embed the PNG in the canvas below the image source comment, as the template
-shows. Keep the comment, it tells readers where to change the diagram.
+7. Propose the canvas following the instructions from the
+   [template](assets/acc-template.md). Before you create or update any file, ask
+   me to confirm.
+8. Render the [C4-PlantUML](https://github.com/plantuml-stdlib/C4-PlantUML)
+   diagrams with `plantuml` as PNG.
+9. When the canvas has consequences for the code, e.g. a new core decision or a
+   changed component, propose to adapt the code with the `implement-system`
+   skill. When a new or changed core decision meets the criteria of the skill
+   `architecture-decision-record` and has no ADR yet, propose one.
+10. Verify the canvas against the [checklist](#checklist) and fix any open
+    items.
+11. Propose to generate an HTML presentation of the canvas.
+    1. Check with `uv --version` if the CLI is installed. If it is not
+       installed, suggest installing it. Without it, skip generating the HTML
+       presentation and tell me.
+    2. Run `${CLAUDE_SKILL_DIR}/scripts/render_html.py` in the project root. It
+       fills the [HTML template](assets/acc-template.html) from `docs/README.md`
+       and writes `docs/canvas.html`. When the script reports an error in the
+       canvas, fix the canvas and run it again.
 
 ## Checklist
 
-- There are no blockquotes left in the canvas.
-- Each section is short: not more than 5 to 9 bullet points or sentences.
-- The diagram images are up to date with the PlantUML sources.
-- The ACC is consistent with project files.
-- The `AGENTS.md` file links to the ACC and asks agents to read it to get an
-  overview of the system.
-- When a `Makefile` exists, a target `doc` should run `plantuml` to generate
-  `*.png` from all `*.puml` in `docs/images/`.
+- [ ] There are no blockquotes left in the canvas.
+- [ ] Each section is short: at most 5 to 9 bullet points or sentences.
+- [ ] The diagram images are up to date with the PlantUML sources. If `plantuml`
+      is not installed, report this item as open.
+- [ ] The ACC is consistent with project files.
+- [ ] Core decisions with an accepted ADR in `docs/decisions/` link to it.
+- [ ] When a `Makefile` exists, the target `doc` runs `plantuml` to generate
+      `*.png` from all `*.puml` in `docs/images/`.

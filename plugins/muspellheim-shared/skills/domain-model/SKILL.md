@@ -36,13 +36,16 @@ directory.
    has a UI and stories for the core tasks are missing, propose to create domain
    stories with Domain Storytelling. For a UI, also ask about the situation of
    use and the consequences of mistakes.
-6. When you have enough context, propose the model following the conventions
+6. When we create or change domain stories, write only the stories first and ask
+   me to review them. Revise them until I approve them, and only then create or
+   change the core model.
+7. When you have enough context, propose the model following the conventions
    from the schemas. Before you create or update any YAML files, ask me to
    confirm.
-7. Propose to create Given-When-Then scenarios for the model.
-8. When the model has changed and code exists, propose to implement the changes
+8. Propose to create Given-When-Then scenarios for the model.
+9. When the model has changed and code exists, propose to implement the changes
    with the `implement-system` skill.
-9. Verify the model against the [checklist](#checklist) before you finish.
+10. Verify the model against the [checklist](#checklist) before you finish.
 
 Run `esdm lint --warnings-as-errors` every time after you have written files and
 we will work through any findings together. Continue with the next step only

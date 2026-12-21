@@ -25,9 +25,11 @@ The file follows the format of the skill `changelog`.
 3. Rename `## [Unreleased]` to `## [x.y.z] - YYYY-MM-DD` with today's date and
    add a new, empty `## [Unreleased]` above it.
 4. Update the comparison links at the end of the file if they exist.
-5. Remove completed tasks (`[x]`) from `BACKLOG.md` if it exists.
-6. When the full build like `make` is successful, commit and create a tag
-   `vx.y.z`.
+5. Set the version in project files like `package.json` and its lock file, if
+   any.
+6. Remove completed tasks (`[x]`) from `BACKLOG.md` if it exists.
+7. Run the full build, like `make`. Stop and tell me when it fails.
+8. Commit as `chore: release x.y.z` and create the tag `vx.y.z`.
 
 ## Conventions
 

@@ -6,10 +6,10 @@ all: check
 check:
 	claude plugin validate .claude-plugin/marketplace.json
 	for plugin in plugins/*/; do claude plugin validate --strict "$$plugin" || exit 1; done
-	prettier --check .
+	bun fmt --check
 
 fix:
-	prettier --write .
+	bun fmt
 
 release: check
 	@for plugin in plugins/*/; do \

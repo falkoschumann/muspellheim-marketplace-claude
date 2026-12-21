@@ -1,20 +1,22 @@
 # Architecture Communication Canvas for {System Name}
 
-- 🟩 Requirements: What should the system do?
-- 🟦 Solution: How is it done? How does it work?
-- 🟥 What are known problems and risks?
+🟩 Requirements: What should the system do?
 
-Contents:
+- [Value Proposition](#-value-proposition)
+- [Key Stakeholder](#-key-stakeholder)
+- [Core Functions](#-core-functions)
+- [Quality Requirements](#-quality-requirements)
+- [Business Context](#-business-context)
 
-- [🟩 Value Proposition](#-value-proposition)
-- [🟩 Key Stakeholder](#-key-stakeholder)
-- [🟩 Core Functions](#-core-functions)
-- [🟩 Quality Requirements](#-quality-requirements)
-- [🟩 Business Context](#-business-context)
-- [🟦 Core Decisions - Good or Bad](#-core-decisions---good-or-bad)
-- [🟦 Components / Modules](#-components--modules)
-- [🟦 Technologies](#-technologies)
-- [🟥 Risks and Missing Information](#-risks-and-missing-information)
+🟦 Solution: How is it done? How does it work?
+
+- [Core Decisions - Good or Bad](#-core-decisions---good-or-bad)
+- [Components / Modules](#-components--modules)
+- [Technologies](#-technologies)
+
+🟥 What are known problems and risks?
+
+- [Risks and Missing Information](#-risks-and-missing-information)
 
 ## 🟩 Value Proposition
 

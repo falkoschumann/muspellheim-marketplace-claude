@@ -51,6 +51,24 @@ Run `esdm lint --warnings-as-errors` every time after you have written files and
 we will work through any findings together. Continue with the next step only
 when the linter passes.
 
+## Conventions
+
+Follow the project layout from the core schema with these file names. Keep the
+file names of an existing model.
+
+- Domain root: `domain.esdm.yaml` including subdomains and
+  `external-systems.esdm.yaml`.
+- `stories/`: one file `{name}.esdm.yaml` per domain story.
+- `integration/`: one file `{name}.{kind}.esdm.yaml` per policy, process
+  manager, event handler and context mapping.
+- One directory per bounded context:
+  - `bounded-context.esdm.yaml`.
+  - One file `{name}.{kind}.esdm.yaml` per aggregate, DCB, read model, domain
+    service and feature. Commands and aggregate events belong to the file of
+    their aggregate or DCB, queries to their read model.
+  - One file each for all `actors`, `entities`, `value-objects` and
+    free-standing `events`, e.g. `actors.esdm.yaml`.
+
 ## Checklist
 
 - [ ] `esdm lint --warnings-as-errors` runs with exit code 0.
@@ -68,7 +86,7 @@ when the linter passes.
 
 The linter does not check the following, so you must check them manually:
 
-- [ ] All referenced objects exist.
+- [ ] All `$ref: esdm:` references resolve.
 - [ ] Domain stories use the names of the model, and every step of a `to-be`
       story that the system supports has a matching command or query.
 - [ ] All `data` in Given-When-Then scenarios conforms to the schemas of the

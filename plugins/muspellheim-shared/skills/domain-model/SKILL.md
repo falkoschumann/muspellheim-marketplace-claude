@@ -29,23 +29,21 @@ directory.
    `core` is always needed, `domain-storytelling` and `given-when-then` are
    optional extensions.
 4. Read existing model, if any.
-5. Interview me about the domain. Ask what we are modeling, who the actors are,
+5. Propose to create stories using Domain Storytelling to explore the domain.
+6. Interview me about the domain. Ask what we are modeling, who the actors are,
    which events happen, where the consistency boundaries sit, and how the things
    involved are identified. Ask one question at a time and phrase the questions
-   in the vocabulary from the schemas. When the domain is unclear, or the system
-   has a UI and stories for the core tasks are missing, propose to create domain
-   stories with Domain Storytelling. For a UI, also ask about the situation of
-   use and the consequences of mistakes.
-6. When we create or change domain stories, write only the stories first and ask
+   in the vocabulary from the schemas.
+7. When we create or change domain stories, write only the stories first and ask
    me to review them. Revise them until I approve them, and only then create or
    change the core model.
-7. When you have enough context, propose the model following the conventions
+8. When you have enough context, propose the model following the conventions
    from the schemas. Before you create or update any YAML files, ask me to
    confirm.
-8. Propose to create Given-When-Then scenarios for the model.
-9. When the model has changed and code exists, propose to implement the changes
-   with the `implement-system` skill.
-10. Verify the model against the [checklist](#checklist) before you finish.
+9. Propose to create Given-When-Then scenarios for the model.
+10. When the model has changed and code exists, propose to implement the changes
+    with the `implement-system` skill.
+11. Verify the model against the [checklist](#checklist) before you finish.
 
 Run `esdm lint --warnings-as-errors` every time after you have written files and
 we will work through any findings together. Continue with the next step only

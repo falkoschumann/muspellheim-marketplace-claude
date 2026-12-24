@@ -51,8 +51,7 @@ when the linter passes.
 
 ## Conventions
 
-Follow the project layout from the core schema with these file names. Keep the
-file names of an existing model.
+Follow the project layout from the core schema with these file names.
 
 - Domain root: `domain.esdm.yaml` including subdomains and
   `external-systems.esdm.yaml`.

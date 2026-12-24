@@ -71,6 +71,16 @@ Follow the project layout from the core schema with these file names.
 - [ ] `esdm lint --warnings-as-errors` runs with exit code 0.
 - [ ] Objects with an identity are modeled as `entity`, all others as
       `value object`. Aggregates use entities where necessary.
+- [ ] Invariants are rules that must hold over that state of aggregates, DCBs,
+      entities, value objects and process managers.
+- [ ] Invariants are named after what always holds, not after an action, e.g.
+      `shipped-order-is-paid` instead of `ship-only-paid-orders`.
+- [ ] Constraints of commands are rules when and which conditional events are
+      published.
+- [ ] Constraints of queries are rules for filtering, sorting, limiting,
+      paradigm-specific traversal.
+- [ ] Constraints of event handlers, policies and process managers are rules
+      under which the handler, policy or process manager runs.
 - [ ] Empty schemas are written as `{}`, e.g. for a command without payload.
 - [ ] Schemas are closed with `additionalProperties: false` by default.
 - [ ] Schemas of aggregates, entities, value objects and read models are

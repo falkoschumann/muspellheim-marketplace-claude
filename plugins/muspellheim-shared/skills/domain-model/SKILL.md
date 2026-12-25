@@ -40,10 +40,11 @@ directory.
 8. When you have enough context, propose the model following the conventions
    from the schemas. Before you create or update any YAML files, ask me to
    confirm.
-9. Propose to create Given-When-Then scenarios for the model.
-10. When the model has changed and code exists, propose to implement the changes
+9. Propose Given-When-Then scenarios for the model. List only their names first
+   and ask me to confirm them before you write the YAML files.
+10. Verify the model against the [checklist](#checklist).
+11. When the model has changed and code exists, propose to implement the changes
     with the `implement-system` skill.
-11. Verify the model against the [checklist](#checklist) before you finish.
 
 Run `esdm lint --warnings-as-errors` every time after you have written files and
 we will work through any findings together. Continue with the next step only
@@ -57,7 +58,7 @@ Follow the project layout from the core schema with these file names.
   `external-systems.esdm.yaml`.
 - `stories/`: one file `{name}.esdm.yaml` per domain story.
 - `integration/`: one file `{name}.{kind}.esdm.yaml` per policy, process
-  manager, event handler and context mapping.
+  manager, event handler, context mapping and feature of a process manager.
 - One directory per bounded context:
   - `bounded-context.esdm.yaml`.
   - One file `{name}.{kind}.esdm.yaml` per aggregate, DCB, read model, domain
@@ -66,23 +67,66 @@ Follow the project layout from the core schema with these file names.
   - One file each for all `actors`, `entities`, `value-objects` and
     free-standing `events`, e.g. `actors.esdm.yaml`.
 
+### Given-When-Then Scenarios
+
+Write as few scenarios as possible: each one must catch a plausible bug that no
+other scenario catches. Name them `<outcome>[-when-<condition>]`, e.g.
+`book-is-not-lent-when-already-lent`.
+
+For aggregates and DCBs:
+
+- One success case per command, combining several allowed special cases, and one
+  scenario per further outcome of a command constraint.
+- One rejection per pair of command and invariant it can violate, violating only
+  this invariant. Add another one only for an independent way to violate it.
+- Use boundary values: the last allowed value in the success case, the first
+  forbidden one in the rejection.
+- For every `criteria` of a DCB, put an event that does not match it into the
+  history of one scenario, so that counting it would change the result.
+
+For read models:
+
+- One scenario per query for each of: no data, events that build up the read
+  model, events that change or remove something. Add another one only if a rule
+  needs other parameter values.
+- Every projection and query constraint must affect an expected result. Put the
+  last included and first excluded value of a filter into the same history, and
+  choose values so that leaving out any sort key changes the order.
+
+For process managers:
+
+- One scenario per reaction to an event or timer, or one per outcome if its rule
+  branches. Expect all effects at once: commands, timers, state and the end of
+  the instance.
+- One scenario with `emits: []` for every constraint that prevents a reaction,
+  and for every late, swapped or duplicate event the process manager must
+  tolerate.
+- Every emitted command, timer and end condition must appear in an expected
+  result.
+- In one scenario, put an event of another instance into the history that would
+  change the result if it were not ignored.
+
 ## Checklist
 
 - [ ] `esdm lint --warnings-as-errors` runs with exit code 0.
 - [ ] Objects with an identity are modeled as `entity`, all others as
       `value object`. Aggregates use entities where necessary.
-- [ ] Invariants are rules that must hold over the state of an aggregate, a DCB
-      or a process manager or, respectively the data of an entity or a value
+- [ ] Invariants are rules that must hold over the state of an aggregate,
+      including its transitions, over the consulted events of a DCB, over the
+      state of a process manager, or over the data of an entity or a value
       object.
 - [ ] Invariants are named after what always holds, not after an action, e.g.
       `shipped-order-is-paid` instead of `ship-only-paid-orders`.
+- [ ] Every invariant has a single reason to fail. If violations need different
+      explanations, split it.
 - [ ] Artificial keys, such as a UUID or an auto-incrementing value, do not
       require an invariant to ensure their uniqueness. Any violation is a
       technical issue, not a domain-related one.
-- [ ] Constraints of commands are rules when and which conditional events are
-      published.
+- [ ] Constraints of commands are rules for when and which events are published.
 - [ ] Constraints of queries are rules for filtering, sorting, limiting,
       paradigm-specific traversal.
+- [ ] Rules about which data a read model contains belong to its projections,
+      not to query constraints.
 - [ ] Constraints of event handlers, policies and process managers are rules
       under which the handler, policy or process manager runs.
 - [ ] Empty schemas are written as `{}`, e.g. for a command without payload.
@@ -102,3 +146,6 @@ The linter does not check the following, so you must check them manually:
       story that the system supports has a matching command or query.
 - [ ] All `data` in Given-When-Then scenarios conforms to the schemas of the
       corresponding objects like events, commands, ... in the model.
+- [ ] For aggregates, DCBs, read models and process managers: leaving out any
+      constraint, projection, reaction or invariant that a scenario can violate
+      makes at least one scenario fail.

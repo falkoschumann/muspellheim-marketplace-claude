@@ -71,10 +71,14 @@ Follow the project layout from the core schema with these file names.
 - [ ] `esdm lint --warnings-as-errors` runs with exit code 0.
 - [ ] Objects with an identity are modeled as `entity`, all others as
       `value object`. Aggregates use entities where necessary.
-- [ ] Invariants are rules that must hold over that state of aggregates, DCBs,
-      entities, value objects and process managers.
+- [ ] Invariants are rules that must hold over the state of an aggregate, a DCB
+      or a process manager or, respectively the data of an entity or a value
+      object.
 - [ ] Invariants are named after what always holds, not after an action, e.g.
       `shipped-order-is-paid` instead of `ship-only-paid-orders`.
+- [ ] Artificial keys, such as a UUID or an auto-incrementing value, do not
+      require an invariant to ensure their uniqueness. Any violation is a
+      technical issue, not a domain-related one.
 - [ ] Constraints of commands are rules when and which conditional events are
       published.
 - [ ] Constraints of queries are rules for filtering, sorting, limiting,

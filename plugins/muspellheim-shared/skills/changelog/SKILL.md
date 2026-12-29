@@ -56,5 +56,7 @@ and this project adheres to
   in its category.
 - When a change alters or fixes something unreleased, update its existing entry
   if needed instead of adding a new one.
+- Before the first release, there are no users to notice a change: add entries
+  only for new features, not for changed behavior or fixes.
 - Do not change entries of released versions.
 - Only I start a release, with the skill `release-version`.

@@ -34,7 +34,8 @@ not change code, canvas or model.
    - **ADRs, canvas and code:** Canvas and code follow every accepted ADR in
      `docs/decisions/`, if any, and its core decision links to it. Proposed,
      rejected and superseded ADRs are not presented as current decisions.
-   - **Canvas and model:** Core functions, terms and bounded contexts match.
+   - **Canvas and model:** Core functions, terms and bounded contexts match. A
+     more abstract wording in the canvas is not a finding.
    - **Stories and UI:** Every supported step of a `to-be` story can be done.
 4. Check the results against the checklists of
    [architecture-canvas](../architecture-canvas/SKILL.md),

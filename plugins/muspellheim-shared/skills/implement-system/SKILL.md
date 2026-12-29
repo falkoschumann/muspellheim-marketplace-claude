@@ -23,6 +23,10 @@ with the `architecture-canvas` skill, only after my confirmation.
 For a fix, start with a failing test. For a refactoring, keep all tests green.
 Skip step 6 in both cases and step 7 for a refactoring.
 
+Before the first release, change persisted schemas directly instead of writing
+migrations. Tell me when existing development data no longer fits, and do not
+change or delete it unasked.
+
 1. Read the canvas and the domain model including the Given-When-Then scenarios
    (`*.feature.esdm.yaml`). If there are no scenarios, suggest creating some
    with the domain-model skill and wait for my decision.
@@ -59,6 +63,9 @@ Skip step 6 in both cases and step 7 for a refactoring.
 
 - [ ] Every Given-When-Then scenario of the slice has exactly one test, named
       after the scenario.
+- [ ] Tests show arrange, act and assert as blocks separated by blank lines,
+      without comments naming them. The call under test is not inside the
+      assertion. Omit arrange if there is nothing to prepare.
 - [ ] All tests and checks pass.
 - [ ] Code uses the ubiquitous language and the names from the model.
 - [ ] Code follows the canvas: quality requirements, core decisions, components

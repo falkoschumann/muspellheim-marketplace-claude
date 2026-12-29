@@ -27,7 +27,8 @@ The Architecture Communication Canvas is stored as `docs/README.md`.
 4. Read the project files to answer as many guiding questions as possible from
    them.
 5. When the canvas contradicts the code, tell me all contradictions and wait for
-   my decision.
+   my decision. The canvas may be more abstract than the domain model. Propose a
+   change only for a real contradiction, not for missing detail.
 6. Ask me questions about the gaps in the canvas, one section at a time, in the
    order of the template. State what you derived and ask me to confirm or
    correct it.

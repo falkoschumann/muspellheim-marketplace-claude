@@ -29,7 +29,8 @@ The file follows the format of the skill `changelog`.
    any.
 6. Remove completed tasks (`[x]`) from `BACKLOG.md` if it exists.
 7. Run the full build, like `make`. Stop and tell me when it fails.
-8. Commit as `chore: release x.y.z` and create the tag `vx.y.z`.
+8. Show me the changes and wait for my approval. Then commit as
+   `chore: release x.y.z` and create the tag `vx.y.z`.
 
 ## Conventions
 

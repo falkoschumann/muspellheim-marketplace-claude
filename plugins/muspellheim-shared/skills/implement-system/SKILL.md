@@ -16,9 +16,17 @@ Implement the system with me test-driven, one vertical slice at a time. The
 
 ## Workflow
 
-When the model or the canvas turns out to be incomplete or wrong, stop and
-propose a change. Update the model with the `domain-model` skill and the canvas
-with the `architecture-canvas` skill, only after my confirmation.
+Specification and implementation are committed separately with the
+`commit-changes` skill, so that I can review each of them. Before every slice,
+fix or refactoring, check with `git status` that there are no uncommitted
+changes. If there are any, stop, show them to me and propose a commit. Only when
+you continue an unfinished slice, its code may be uncommitted.
+
+When a task needs new or changed behavior, or the model or the canvas turns out
+to be incomplete or wrong, stop and propose a change. Update the model with the
+`domain-model` skill and the canvas with the `architecture-canvas` skill, only
+after my confirmation. Continue with tests and code only when the change is
+committed, without the code of an unfinished slice.
 
 For a fix, start with a failing test. For a refactoring, keep all tests green.
 Skip step 6 in both cases and step 7 for a refactoring.
@@ -55,7 +63,7 @@ change or delete it unasked.
       all components involved.
 8. When the slice is done, verify it against the [checklist](#checklist), show
    me a short summary and propose a commit. Continue with the next slice only
-   after my confirmation.
+   after the commit.
 9. When all slices are done, recommend a review with the `system-review` skill.
    Do not start it yourself and do not offer it after single slices.
 

@@ -37,9 +37,7 @@ The Architecture Communication Canvas is stored as `docs/README.md`.
    me to confirm.
 8. Render the [C4-PlantUML](https://github.com/plantuml-stdlib/C4-PlantUML)
    diagrams with `plantuml` as PNG.
-9. When the canvas has consequences for the code, e.g. a new core decision or a
-   changed component, propose to adapt the code with the `implement-system`
-   skill. When a new or changed core decision meets the criteria of the skill
+9. When a new or changed core decision meets the criteria of the skill
    `architecture-decision-record` and has no ADR yet, propose one.
 10. Verify the canvas against the [checklist](#checklist) and fix any open
     items.
@@ -51,6 +49,12 @@ The Architecture Communication Canvas is stored as `docs/README.md`.
        fills the [HTML template](assets/acc-template.html) from `docs/README.md`
        and writes `docs/canvas.html`. When the script reports an error in the
        canvas, fix the canvas and run it again.
+12. When the canvas has changed, stop, ask me to review the changed files and
+    propose a commit with the `commit-changes` skill. Do not change code before
+    the commit.
+13. When the canvas is committed and has consequences for the code, e.g. a new
+    core decision or a changed component, propose to adapt the code with the
+    `implement-system` skill.
 
 ## Checklist
 

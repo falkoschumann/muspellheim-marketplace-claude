@@ -28,7 +28,9 @@ directory.
    vocabulary, the file conventions, and the project layout you must follow.
    `core` is always needed, `domain-storytelling` and `given-when-then` are
    optional extensions.
-4. Read existing model, if any.
+4. Read existing model, if any. When a finished implementation is not committed
+   yet, propose to commit it with the `commit-changes` skill before you change
+   the model.
 5. Propose to create stories using Domain Storytelling to explore the domain.
 6. Interview me about the domain. Ask what we are modeling, who the actors are,
    which events happen, where the consistency boundaries sit, and how the things
@@ -43,8 +45,12 @@ directory.
 9. Propose Given-When-Then scenarios for the model. List only their names first
    and ask me to confirm them before you write the YAML files.
 10. Verify the model against the [checklist](#checklist).
-11. When the model has changed and code exists, propose to implement the changes
-    with the `implement-system` skill.
+11. When the model has changed, stop, ask me to review the changed files and
+    propose a commit with the `commit-changes` skill. My confirmation of the
+    proposal in step 8 does not replace this review. Do not change code before
+    the commit.
+12. When the model is committed and code exists, propose to implement the
+    changes with the `implement-system` skill.
 
 Run `esdm lint --warnings-as-errors` every time after you have written files and
 we will work through any findings together. Continue with the next step only

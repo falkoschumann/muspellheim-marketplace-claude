@@ -15,7 +15,7 @@
 - Keep the "Usage" list in `plugins/*/README.md` in sync with skills, agents and
   hooks.
 - Use [Conventional Commits](https://www.conventionalcommits.org) for commits.
-- Commit on main only after my explicit approval.
+- Commit only after my explicit approval.
 
 ### Skills
 

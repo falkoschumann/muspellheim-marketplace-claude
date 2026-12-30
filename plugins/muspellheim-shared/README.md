@@ -45,8 +45,12 @@ Workflow for a backlog item, as far as the item needs it:
 3. `implement-system`: Implement the model slice by slice, test-driven
 4. `system-review`: Review optionally, typically when all slices are done
 
-Claude stops after each step, and each step changes only its own artifacts.
-Items without behavior change, like refactorings, skip steps 1 and 2.
+Every commit is a stop point: Claude proposes it, you review and approve it, on
+every branch. Specification and implementation are committed separately:
+specify, commit, implement, commit, repeat with the next slice or item.
+
+Each step changes only its own artifacts. Items without behavior change, like
+refactorings, skip steps 1 and 2.
 
 Hooks:
 
@@ -72,8 +76,8 @@ Skills, used by Claude when they fit or invoked with
 - `ux-review`: Review the running UI against ISO 9241-110 and WCAG 2.2 with the
   domain stories as script
 - `changelog`: Add entries for changes noticeable to users to `CHANGELOG.md`
-- `commit-changes`: Commit with a Conventional Commits message, on `main` only
-  after approval
+- `commit-changes`: Commit with a Conventional Commits message, only after
+  approval
 
 Skills invoked only by you:
 

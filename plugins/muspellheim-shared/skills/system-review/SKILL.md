@@ -27,7 +27,10 @@ not change code, canvas or model.
    - **Model and code:** Commands, queries, events, rules, schemas and names
      match. The code contains no domain behavior that the model lacks.
    - **Scenarios and tests:** Every Given-When-Then scenario has exactly one
-     test that really verifies it.
+     test, named after it, and every test named like a scenario has one in the
+     model. Given, When and Then match in content: same events in the same
+     order, same action and same outcome. Shared test data and checking the
+     stored state instead of the events are not findings.
    - **Canvas and code:** Components, direction of dependencies, technologies
      and core decisions match. Code, a test or a measurement backs every quality
      requirement.

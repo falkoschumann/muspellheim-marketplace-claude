@@ -127,6 +127,30 @@ function createAmount(value: number): Amount {
 }
 ```
 
+Use small helpers to parse DTOs of commands and queries. If the canvas names a
+schema library, use it instead.
+
+```typescript
+export function parseObject(
+  value: unknown,
+  name: string,
+): Record<string, unknown> {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    throw new TypeError(`${name} is not an object`);
+  }
+
+  return value as Record<string, unknown>;
+}
+
+export function parseString(value: unknown, name: string): string {
+  if (typeof value !== "string" || value === "") {
+    throw new TypeError(`${name} is not a non-empty string`);
+  }
+
+  return value;
+}
+```
+
 Name the unit test of an invariant after the invariant in the model:
 
 ```typescript

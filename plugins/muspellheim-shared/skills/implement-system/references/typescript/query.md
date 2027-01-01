@@ -1,5 +1,9 @@
 # TypeScript: Query
 
+- [Read Model and Query](#read-model-and-query)
+- [Application](#application)
+- [UI](#ui)
+
 ## Read Model and Query
 
 Example:
@@ -34,7 +38,7 @@ function project(readModel: OrderReadModel, event: OrderEvent): OrderReadModel {
   }
 }
 
-type GetOpenOrderQuery = object;
+type GetOpenOrderQuery = Readonly<{ limit?: number }>;
 type GetOpenOrderResult = Readonly<{ orders: readonly { orderId: string }[] }>;
 
 function getOpenOrders(
@@ -43,6 +47,7 @@ function getOpenOrders(
 ): GetOpenOrderResult {
   const orders = readModel.orders
     .filter((order) => order.status === "placed")
+    .slice(0, query.limit)
     .map((order) => ({ orderId: order.orderId }));
   return { orders };
 }
@@ -78,9 +83,25 @@ class OrderService {
 }
 ```
 
+Parse DTOs before they reach the service. Parameters from a URL are strings.
+
+```typescript
+function parseGetOpenOrderQuery(dto: unknown): GetOpenOrderQuery {
+  const { limit } = parseObject(dto, "Query");
+  if (limit === undefined) return {};
+
+  const value = Number(limit);
+  if (!Number.isInteger(value) || value < 1) {
+    throw new TypeError("Limit is not a positive integer");
+  }
+
+  return { limit: value };
+}
+```
+
 ## UI
 
-An empty result is a success, not an error.
+An empty result is a success, not an error. Catch errors only around parsing.
 
 Example:
 
@@ -92,8 +113,15 @@ class OpenOrdersController {
     this.#service = service;
   }
 
-  async handle() {
-    const result = await this.#service.getOpenOrders({});
+  async handle(request: { query: unknown }) {
+    let query: GetOpenOrderQuery;
+    try {
+      query = parseGetOpenOrderQuery(request.query);
+    } catch (error) {
+      return { status: 400, body: (error as TypeError).message };
+    }
+
+    const result = await this.#service.getOpenOrders(query);
     return { status: 200, body: result };
   }
 }

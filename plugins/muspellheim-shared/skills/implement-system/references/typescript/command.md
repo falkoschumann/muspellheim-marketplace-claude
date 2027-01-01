@@ -185,7 +185,44 @@ class OrderService {
 }
 ```
 
+Parse DTOs before they reach the service. Check only the schema and the value
+objects, copy only known properties and leave the invariants of the command to
+`decide`, e.g. `empty-order`.
+
+```typescript
+function parseOrderCommand(dto: unknown): OrderCommand {
+  const { type, data } = parseObject(dto, "Command");
+  const { orderId, items, reason } = parseObject(data, "Data");
+  switch (type) {
+    case "place-order":
+      if (!Array.isArray(items)) {
+        throw new TypeError("Items is not an array");
+      }
+      return {
+        type,
+        data: {
+          orderId: parseString(orderId, "Order ID"),
+          items: items.map((item) => parseObject(item, "Item")),
+        },
+      };
+    case "cancel-order":
+      return {
+        type,
+        data: {
+          orderId: parseString(orderId, "Order ID"),
+          reason: parseString(reason, "Reason"),
+        },
+      };
+    default:
+      throw new TypeError("Command type is unknown");
+  }
+}
+```
+
 ## UI
+
+Catch errors only around parsing, so that a `TypeError` caused by a bug is not
+reported as invalid input.
 
 Example:
 
@@ -197,8 +234,15 @@ class OrderController {
     this.#service = service;
   }
 
-  async handle(request: { body: OrderCommand }) {
-    const status = await this.#service.handle(request.body);
+  async handle(request: { body: unknown }) {
+    let command: OrderCommand;
+    try {
+      command = parseOrderCommand(request.body);
+    } catch (error) {
+      return { status: 400, body: (error as TypeError).message };
+    }
+
+    const status = await this.#service.handle(command);
     if (isSuccess(status)) {
       return { status: 204 };
     }

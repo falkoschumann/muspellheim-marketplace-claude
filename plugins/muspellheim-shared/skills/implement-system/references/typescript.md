@@ -5,7 +5,8 @@ the task needs them:
 
 - [Command](typescript/command.md): aggregate, DCB, command handler in the
   application and its use in the UI
-- [Read Model and Query](typescript/query.md): projection and query
+- [Query](typescript/query.md): read model, projection, query handler in the
+  application and its use in the UI
 - [Process Manager](typescript/process-manager.md): timers, reaction and state
 - [Policy](typescript/policy.md): stateless reaction that emits commands
 - [Event Handler](typescript/event-handler.md): side effects and idempotency

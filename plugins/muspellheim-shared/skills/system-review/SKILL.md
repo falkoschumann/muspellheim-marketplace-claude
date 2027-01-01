@@ -31,6 +31,9 @@ not change code, canvas or model.
      model. Given, When and Then match in content: same events in the same
      order, same action and same outcome. Shared test data and checking the
      stored state instead of the events are not findings.
+   - **Invariants and tests:** Every invariant of an entity or value object has
+     a unit test named after it that checks the rule in content, and every test
+     named like an invariant has one in the model.
    - **Canvas and code:** Components, direction of dependencies, technologies
      and core decisions match. Code, a test or a measurement backs every quality
      requirement.

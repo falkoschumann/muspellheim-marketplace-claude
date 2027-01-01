@@ -55,12 +55,14 @@ change or delete it unasked.
    canvas. Without scenarios, derive the tests from the rules in the model. Ask
    me to confirm the order.
 7. Implement one slice in Red-Green-Refactor cycles:
-   1. Write one failing test, derived from the next Given-When-Then scenario.
-      Run it and see it fail for the right reason.
+   1. Write one failing test, derived from the next Given-When-Then scenario or
+      from an invariant of an entity or value object. Run it and see it fail for
+      the right reason.
    2. Write the minimal code to make it pass. Run all tests.
    3. Refactor code and tests while all tests stay green.
-   4. Repeat until all scenarios of the slice pass and the slice works through
-      all components involved.
+   4. Repeat until all scenarios of the slice pass, the invariants of its
+      entities and value objects are tested and the slice works through all
+      components involved.
 8. When the slice is done, verify it against the [checklist](#checklist), show
    me a short summary and propose a commit. Continue with the next slice only
    after the commit.
@@ -71,6 +73,11 @@ change or delete it unasked.
 
 - [ ] Every Given-When-Then scenario of the slice has exactly one test, named
       after the scenario.
+- [ ] Every invariant of an entity or value object the slice adds, changes or
+      uses for the first time has at least one unit test that fails when the
+      rule is removed. The test is named after the invariant. Several cases
+      share the name as prefix or as group. Tests of schema rules, which have no
+      name in the model, describe the case instead.
 - [ ] Tests show arrange, act and assert as blocks separated by blank lines,
       without comments naming them. The call under test is not inside the
       assertion. Omit arrange if there is nothing to prepare.

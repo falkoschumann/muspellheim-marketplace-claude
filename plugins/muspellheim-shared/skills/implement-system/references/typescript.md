@@ -109,6 +109,18 @@ function createAmount(value: number): Amount {
 }
 ```
 
+Name the unit test of an invariant after the invariant in the model:
+
+```typescript
+test("period-starts-before-it-ends", () => {
+  const input = { start: "2027-02-01", end: "2027-01-31" };
+
+  const call = () => createPeriod(input);
+
+  expect(call).toThrow(new TypeError("Period ends before it starts"));
+});
+```
+
 ## Aggregate and DCB
 
 Do not throw an error when an invariant is violated, instead return a rejection.

@@ -28,9 +28,10 @@ function react(event: OrderEvent): readonly OrderPolicyCommand[] {
 }
 ```
 
-With `at-least-once` delivery the same commands are emitted again. When the
-model names `self` as owner of the idempotency, let `decide` of the receiving
-command accept the repetition without events.
+The application [delivers the events](event-delivery.md) and dispatches the
+commands. With `at-least-once` delivery the same commands can be emitted again.
+When the model names `self` as owner of the idempotency, let `decide` of the
+receiving command accept the repetition without events.
 
 ESDM has no scenarios for policies. Write one test per handled event and name
 the tests of a constraint after it, with the boundary values on both sides:

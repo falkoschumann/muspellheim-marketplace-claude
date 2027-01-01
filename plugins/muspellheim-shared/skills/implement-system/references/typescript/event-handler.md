@@ -29,8 +29,8 @@ class RefundHandler {
 }
 ```
 
-Let errors of the infrastructure pass through, so that the caller can deliver
-the event again with `at-least-once`.
+Let errors of the infrastructure pass through. The
+[event delivery](event-delivery.md) reports them or delivers the event again.
 
 Implement the idempotency as the model defines its owner:
 

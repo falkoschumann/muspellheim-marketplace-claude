@@ -7,9 +7,15 @@ the task needs them:
   application and its use in the UI
 - [Query](typescript/query.md): read model, projection, query handler in the
   application and its use in the UI
-- [Process Manager](typescript/process-manager.md): timers, reaction and state
+- [Process Manager](typescript/process-manager.md): reaction, state and timers
+- [Process Manager with Timers](typescript/process-manager-timers.md): only when
+  a process manager has timers or its events must not get lost
 - [Policy](typescript/policy.md): stateless reaction that emits commands
 - [Event Handler](typescript/event-handler.md): side effects and idempotency
+- [Event Delivery](typescript/event-delivery.md): deliver events to policies,
+  event handlers and process managers, handle rejected commands
+- [Event Consumer](typescript/event-consumer.md): only when events must not get
+  lost or a process manager has timers
 - [Event Store](typescript/event-store.md): interface with queries and append
   condition, implementation and use in tests
 - [Nullables](typescript/nullables.md): infrastructure wrappers and tests
@@ -30,7 +36,8 @@ src/
 ├── application                  # use cases, ports, parsing of DTOs
 │   ├── <service>.ts             # command and query handlers
 │   ├── <process-manager>.ts     # state, evolve, react, isEnded
-│   └── <event-handler>.ts       # handle
+│   ├── <event-handler>.ts       # handle
+│   └── event-publisher.ts       # optional, delivers events to listeners
 ├── domain/                      # pure functional, no I/O
 │   ├── <bounded-context>/       # one folder per bounded context
 │   │   ├── <aggregate>.ts       # commands, events, state, decide, evolve

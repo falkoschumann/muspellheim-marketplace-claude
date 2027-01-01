@@ -10,8 +10,10 @@ the task needs them:
 - [Process Manager](typescript/process-manager.md): timers, reaction and state
 - [Policy](typescript/policy.md): stateless reaction that emits commands
 - [Event Handler](typescript/event-handler.md): side effects and idempotency
-- [Event Store](typescript/event-store.md): interface of the event store,
-  queries and append condition
+- [Event Store](typescript/event-store.md): interface with queries and append
+  condition, implementation and use in tests
+- [Nullables](typescript/nullables.md): infrastructure wrappers and tests
+  without mocks
 
 Contents of this file:
 

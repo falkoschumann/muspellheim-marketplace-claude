@@ -1,15 +1,12 @@
 # TypeScript: Event Handler
 
 An event handler has no state, causes side effects outside the domain and never
-issues commands. It gets the infrastructure for its side effects injected.
+issues commands. It gets the infrastructure for its side effects injected as
+[Nullables](nullables.md).
 
 Example:
 
 ```typescript
-interface PaymentGateway {
-  refund(refund: { orderId: string; idempotencyKey: string }): Promise<void>;
-}
-
 class RefundHandler {
   #paymentGateway;
 
@@ -42,15 +39,13 @@ Implement the idempotency as the model defines its owner:
 - `infrastructure`, `not-required`: nothing to do in the handler.
 
 ESDM has no scenarios for event handlers. Write one test per side effect and one
-per constraint that prevents it, and check the calls that reach the
-infrastructure:
+per constraint that prevents it, and check the tracked output:
 
 ```typescript
 test("refunds payment when order is cancelled", async () => {
-  const refunds: object[] = [];
-  const handler = new RefundHandler({
-    refund: async (refund) => void refunds.push(refund),
-  });
+  const paymentGateway = PaymentGateway.createNull();
+  const refunds = paymentGateway.trackRefunds();
+  const handler = new RefundHandler(paymentGateway);
 
   await handler.handle({
     type: "order-cancelled",
@@ -58,6 +53,8 @@ test("refunds payment when order is cancelled", async () => {
     tags: ["orderId:4711"],
   });
 
-  expect(refunds).toEqual([{ orderId: "4711", idempotencyKey: "refund:4711" }]);
+  expect(refunds.data).toEqual([
+    { orderId: "4711", idempotencyKey: "refund:4711" },
+  ]);
 });
 ```

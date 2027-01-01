@@ -7,6 +7,8 @@ the task needs them:
   application and its use in the UI
 - [Read Model and Query](typescript/query.md): projection and query
 - [Process Manager](typescript/process-manager.md): timers, reaction and state
+- [Policy](typescript/policy.md): stateless reaction that emits commands
+- [Event Handler](typescript/event-handler.md): side effects and idempotency
 - [Event Store](typescript/event-store.md): interface of the event store,
   queries and append condition
 

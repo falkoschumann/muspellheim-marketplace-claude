@@ -42,8 +42,9 @@ change or delete it unasked.
    The canvas names them. If one of them is missing, suggest installing it and
    stop.
 3. Read the matching language reference, like
-   [TypeScript](references/typescript.md). Without one, use the idiomatic
-   equivalents. If the canvas contradicts, prefer the canvas.
+   [TypeScript](references/typescript.md). Read the files it links only when the
+   current slice, fix or refactoring needs them. Without a reference, use the
+   idiomatic equivalents. If the canvas contradicts, prefer the canvas.
 4. Read the existing code, if any. When code, canvas or model contradict each
    other, tell me all contradictions and wait for my decision. When existing
    code deviates from the language reference, keep its patterns and tell me.

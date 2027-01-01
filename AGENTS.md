@@ -39,8 +39,9 @@ skill-name/
   what it is not for, in 1 to 3 sentences; aim for 200 to 400 characters. Max
   1024 characters.
 - Body: as short as possible; aim for 50 to 200 lines; fewer lines are fine;
-  split longer text into reference files. Link them directly from `SKILL.md`,
-  and give files over 100 lines a table of contents.
+  split longer text into reference files. Link them directly from `SKILL.md` or
+  from an index file linked there, which says when to read each of them. Give
+  files over 100 lines a table of contents.
   - Start with the goal.
   - Follow with a workflow, if any.
   - Add a checklist, conventions and guidelines as needed.
